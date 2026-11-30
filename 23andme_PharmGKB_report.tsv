@@ -1,0 +1,723 @@
+dbSNP_ID	Gene	Drug(s)	Evidence	Direction of effect
+rs1801133	MTHFR	methotrexate	2A	increased
+rs1801133	MTHFR	methotrexate	2A	increased
+rs1801133	MTHFR	methotrexate	2A	decreased
+rs1801133	MTHFR	methotrexate	2A	decreased
+rs1801133	MTHFR	methotrexate	2A	decreased
+rs1801133	MTHFR	methotrexate	2A	decreased
+rs1801133	MTHFR	methotrexate	2A	decreased
+rs1801133	MTHFR	methotrexate	2A	decreased
+rs1801133	MTHFR	methotrexate	2A	increased
+rs1801133	MTHFR	methotrexate	2A	increased
+rs1801133	CLCN6, MTHFR	methotrexate	2A	decreased
+rs1801133	CLCN6, MTHFR	methotrexate	2A	decreased
+rs3918290	DPYD	fluorouracil	1A	increased
+rs3918290	DPYD	fluorouracil	1A	increased
+rs3918290	DPYD	fluorouracil	1A	decreased
+rs3918290	DPYD	fluorouracil	1A	decreased
+rs1801159	DPYD	capecitabine	1A	increased
+rs1801159	DPYD	capecitabine	1A	decreased
+rs1801159	DPYD	fluorouracil	1A	decreased
+rs1801265	DPYD	fluorouracil	1A	increased
+rs4961	ADD1	hydrochlorothiazide	2B	increased
+rs2231142	ABCG2	allopurinol	1A	decreased
+rs2231142	ABCG2	allopurinol	1A	decreased
+rs2231142	ABCG2	allopurinol	1A	decreased
+rs2231142	ABCG2	allopurinol	1A	decreased
+rs2231142	ABCG2	rosuvastatin	1A	increased
+rs2231142	ABCG2	rosuvastatin	1A	increased
+rs2231142	ABCG2	rosuvastatin	2A	increased
+rs2231142	ABCG2	allopurinol	1A	decreased
+rs2231142	ABCG2	allopurinol	1A	decreased
+rs2231142	ABCG2	allopurinol	1A	decreased
+rs2231142	ABCG2	allopurinol	1A	decreased
+rs2231142	ABCG2	rosuvastatin	1A	increased
+rs2231142	ABCG2	rosuvastatin	1A	increased
+rs2231142	ABCG2	rosuvastatin	2A	increased
+rs2231142	ABCG2	allopurinol	1A	decreased
+rs2231142	ABCG2	allopurinol	1A	decreased
+rs1042713	ADRB2	salmeterol	2A	decreased
+rs1042713	ADRB2	salmeterol	2A	increased
+rs1042713	ADRB2	salmeterol	2A	decreased
+rs1800629	TNF	etanercept	2B	decreased
+rs1800629	TNF	etanercept	2B	increased
+rs1800629	TNF	etanercept	2B	increased
+rs1800629	TNF	etanercept	2B	increased
+rs1800629	TNF	etanercept	2B	increased
+rs1800629	TNF	etanercept	2B	decreased
+rs1800629	TNF	etanercept	2B	increased
+rs1800629	TNF	etanercept	2B	increased
+rs2242480	CYP3A4	fentanyl	2A	decreased
+rs2242480	CYP3A4	fentanyl	2A	increased
+rs78655421	CFTR	ivacaftor	1A	
+rs78655421	CFTR	ivacaftor	1A	
+rs78655421	CFTR	ivacaftor	1A	
+rs121909005	CFTR	ivacaftor	1A	
+rs121909005	CFTR	ivacaftor	1A	increased
+rs4149056	SLCO1B1	simvastatin	1A	decreased
+rs4149056	SLCO1B1	simvastatin	1A	decreased
+rs4149056	SLCO1B1	pravastatin	1A	decreased
+rs4149056	SLCO1B1	pravastatin	1A	decreased
+rs4149056	SLCO1B1	simvastatin	1A	decreased
+rs4149056	SLCO1B1	simvastatin	1A	decreased
+rs4149056	SLCO1B1	simvastatin	1A	decreased
+rs4149056	SLCO1B1	simvastatin	1A	decreased
+rs4149056	SLCO1B1	simvastatin	1A	decreased
+rs4149056	SLCO1B1	simvastatin	1A	decreased
+rs4149056	SLCO1B1	atorvastatin	1A	decreased
+rs4149056	SLCO1B1	atorvastatin	1A	decreased
+rs4149056	SLCO1B1	HMG-CoA reductase inhibitors	2A	decreased
+rs4149056	SLCO1B1	pravastatin	1A	decreased
+rs4149056	SLCO1B1	pravastatin	1A	decreased
+rs4149056	SLCO1B1	simvastatin	1A	decreased
+rs4149056	SLCO1B1	simvastatin	1A	decreased
+rs4149056	SLCO1B1	fluvastatin	1A	increased
+rs4149056	SLCO1B1	fluvastatin	1A	increased
+rs4149056	SLCO1B1	atorvastatin	1A	decreased
+rs4149056	SLCO1B1	atorvastatin	1A	decreased
+rs4149056	SLCO1B1	HMG-CoA reductase inhibitors	2A	decreased
+rs4149056	SLCO1B1	pravastatin	1A	decreased
+rs4149056	SLCO1B1	pravastatin	1A	decreased
+rs4149056	SLCO1B1	atorvastatin	1A	decreased
+rs4149056	SLCO1B1	atorvastatin	1A	decreased
+rs4149056	SLCO1B1	simvastatin	1A	increased
+rs4149056	SLCO1B1	simvastatin	1A	increased
+rs4149056	SLCO1B1	rosuvastatin	1A	decreased
+rs4149056	SLCO1B1	rosuvastatin	1A	decreased
+rs4149056	SLCO1B1	pravastatin	1A	increased
+rs4149056	SLCO1B1	pravastatin	1A	increased
+rs4149056	SLCO1B1	pravastatin	1A	decreased
+rs4149056	SLCO1B1	pravastatin	1A	decreased
+rs4149056	SLCO1B1	fluvastatin	1A	increased
+rs4149056	SLCO1B1	fluvastatin	1A	increased
+rs4149056	SLCO1B1	fluvastatin	1A	increased
+rs4149056	SLCO1B1	fluvastatin	1A	increased
+rs4149056	SLCO1B1	HMG-CoA reductase inhibitors	2A	increased
+rs4149056	SLCO1B1	simvastatin	1A	increased
+rs4149056	SLCO1B1	simvastatin	1A	increased
+rs4149056	SLCO1B1	pravastatin	1A	increased
+rs4149056	SLCO1B1	pravastatin	1A	increased
+rs16969968	CHRNA5	nicotine	2B	increased
+rs16969968	CHRNA3, CHRNA5	nicotine	2B	increased
+rs16969968	CHRNA5	nicotine	2B	increased
+rs7294	VKORC1	warfarin	1B	increased
+rs9934438	VKORC1	warfarin	1B	decreased
+rs9934438	VKORC1	acenocoumarol	2A	decreased
+rs9934438	VKORC1	acenocoumarol	2A	decreased
+rs9923231	VKORC1	acenocoumarol	1A	increased
+rs9923231	VKORC1	acenocoumarol	1A	increased
+rs9923231	VKORC1	warfarin	1A	increased
+rs9923231	VKORC1	warfarin	1B	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	1A	increased
+rs9923231	VKORC1	warfarin	1B	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	1A	increased
+rs9923231	VKORC1	warfarin	1B	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	1A	increased
+rs9923231	VKORC1	warfarin	1B	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	1A	decreased
+rs9923231	VKORC1	warfarin	1B	decreased
+rs9923231	VKORC1	warfarin	2A	decreased
+rs9923231	VKORC1	warfarin	2A	decreased
+rs9923231	VKORC1	warfarin	2A	decreased
+rs9923231	VKORC1	warfarin	1A	increased
+rs9923231	VKORC1	warfarin	1B	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	1A	decreased
+rs9923231	VKORC1	warfarin	1B	decreased
+rs9923231	VKORC1	warfarin	2A	decreased
+rs9923231	VKORC1	warfarin	2A	decreased
+rs9923231	VKORC1	warfarin	2A	decreased
+rs9923231	VKORC1	warfarin	1A	increased
+rs9923231	VKORC1	warfarin	1B	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs9923231	VKORC1	warfarin	2A	increased
+rs71647871	CES1	clopidogrel	2B	increased
+rs71647871	CES1	clopidogrel	2B	increased
+rs2108622	CYP4F2	warfarin	1A	increased
+rs2108622	CYP4F2	warfarin	1A	increased
+rs2108622	CYP4F2	warfarin	1A	decreased
+rs2108622	CYP4F2	warfarin	1A	increased
+rs11881222	IFNL3	peginterferon alfa-2a	2A	increased
+rs11881222	IFNL3	ribavirin	2A	increased
+rs11881222	IFNL3	peginterferon alfa-2a	2A	increased
+rs11881222	IFNL3	peginterferon alfa-2b	2A	increased
+rs11881222	IFNL3	ribavirin	2A	increased
+rs11881222	IFNL3	peginterferon alfa-2b	2A	increased
+rs11881222	IFNL3	ribavirin	2A	increased
+rs11881222	IFNL3	peginterferon alfa-2b	2A	decreased
+rs11881222	IFNL3	ribavirin	2A	decreased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	boceprevir	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	telaprevir	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	decreased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	decreased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	decreased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	decreased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	decreased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	decreased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	decreased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	decreased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	decreased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	decreased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	decreased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	decreased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	telaprevir	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	telaprevir	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	decreased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	decreased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	decreased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	decreased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	decreased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	decreased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	boceprevir	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	telaprevir	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	telaprevir	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	1B	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs12979860	IFNL3, IFNL4	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	interferons	1B	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3, IFNL4	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3, IFNL4	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3, IFNL4	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3, IFNL4	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	decreased
+rs8099917	IFNL3	ribavirin	1B	decreased
+rs8099917	IFNL3	ribavirin	2A	decreased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	decreased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	decreased
+rs8099917	IFNL3	ribavirin	1B	decreased
+rs8099917	IFNL3	ribavirin	2A	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	decreased
+rs8099917	IFNL3	ribavirin	1B	decreased
+rs8099917	IFNL3	ribavirin	2A	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	telaprevir	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	telaprevir	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	decreased
+rs8099917	IFNL3	ribavirin	1B	decreased
+rs8099917	IFNL3	ribavirin	2A	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	decreased
+rs8099917	IFNL3	ribavirin	1B	decreased
+rs8099917	IFNL3	ribavirin	2A	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	decreased
+rs8099917	IFNL3	ribavirin	1B	decreased
+rs8099917	IFNL3	ribavirin	2A	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	decreased
+rs8099917	IFNL3	ribavirin	1B	decreased
+rs8099917	IFNL3	ribavirin	2A	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	decreased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	decreased
+rs8099917	IFNL3	ribavirin	1B	decreased
+rs8099917	IFNL3	ribavirin	2A	decreased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2a	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2a	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs8099917	IFNL3	telaprevir	2A	increased
+rs8099917	IFNL3	peginterferon alfa-2b	1B	increased
+rs8099917	IFNL3	peginterferon alfa-2b	2A	increased
+rs8099917	IFNL3	ribavirin	1B	increased
+rs8099917	IFNL3	ribavirin	2A	increased
+rs25487	XRCC1	Platinum compounds	2B	increased
+rs25487	XRCC1	Platinum compounds	2B	increased
+rs25487	XRCC1	Platinum compounds	2B	increased
+rs25487	XRCC1	Platinum compounds	2B	decreased
+rs7412	APOE	atorvastatin	2B	increased
+rs7412	APOE	atorvastatin	2B	decreased
+rs7412	APOE	atorvastatin	2B	decreased
+rs1051266	SLC19A1	methotrexate	2A	decreased
+rs1051266	SLC19A1	methotrexate	2A	decreased
+rs1051266	SLC19A1	methotrexate	2A	increased
+rs1051266	SLC19A1	methotrexate	2A	increased
+rs1051266	SLC19A1	methotrexate	2A	increased
+rs1051266	SLC19A1	methotrexate	2A	increased
+rs1051266	SLC19A1	methotrexate	2A	increased
+rs1051266	SLC19A1	methotrexate	2A	increased

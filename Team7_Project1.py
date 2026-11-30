@@ -310,8 +310,9 @@ def person_report(evidence, genotypes, parse_alleles, carrier_status):
         carrier_status(genotype, parse_alleles(str(allele)))
         for genotype, allele in zip(report["GENOTYPE"], report["ALLELE_PharmGKB"])
     ]
-    columns = ["dbSNP_ID", "GENE_SYMBOL", "DRUG_NAME", "LEVEL", "DIRECTION",
-               "ALLELE_PharmGKB", "GENOTYPE", "CARRIER"]
+    #columns = ["dbSNP_ID", "GENE_SYMBOL", "DRUG_NAME", "LEVEL", "DIRECTION",
+    #           "ALLELE_PharmGKB", "GENOTYPE", "CARRIER"]
+    columns = ["dbSNP_ID","Gene","Drug(s)","Evidence","Direction of effect"]
     return report[columns]
 
 
@@ -409,3 +410,51 @@ def carrier_status(input_statusA, input_statusB):
 
     else:
         return "no"
+
+def read_genotypes(path):
+    """
+    Takes a file with rows rsid and genotype and returns dictionary
+    {rsid: genotype}
+    Sources: https://stackoverflow.com/questions/28679930/how-to-drop-rows-from-pandas-data-frame-that-contains-a-particular-string-in-a-p
+    """
+    genotypes_file = pd.read_csv(
+            path, 
+            sep='\t', 
+            names = ['rsid', 'chromosome', 'position', 'genotype'],
+            header=None
+            )
+    file_no_header = genotypes_file[~genotypes_file["rsid"].str.contains("#")]
+    saved_cols = file_no_header.drop(columns="chromosome").drop(columns="position")
+    genotypes = saved_cols.set_index("rsid").to_dict(orient="index")
+    return genotypes
+
+
+def main():
+    #task 1: on the chip
+    chip = read_chip('data/23andme_v5_hg19_ref.txt.gz')
+    pharmgkb = read_pharmgkb('data/var_drug_ann.tsv')
+    vars_split_pharmgkb = split_column(pharmgkb, 'Variant/Haplotypes')
+    merged = merge_chip_pharmgkb(chip, vars_split_pharmgkb)
+    #task 2: drug efficacy
+    eff = filter_associations(merged)
+    eff_filt = eff[["dbSNP_ID","Gene","Drug(s)","Direction of effect","Sentence","ALLELE_PharmGKB","ALLELE_23andme"]]
+    eff_filt.to_csv('23andme_PharmGKB_map.tsv', sep='\t', index=False)
+    #task 3: what the chip misses
+    pgx_eff = pd.read_csv('data/var_drug_ann.tsv', sep='\t', quoting=csv.QUOTE_NONE)
+    cov = coverage_per_gene(pgx_eff, chip)
+    cov.to_csv('23andme_PharmGKB_coverage.tsv', sep='\t', index=False)
+    plot_coverage(cov, 'project1_coverage.png')
+    #part 4: strongest evidence
+    clinvar = read_clinical_variants("data/clinicalVariants.tsv")
+    strong_ev = strongest_evidence(eff, clinvar)
+    strong_ev.to_csv('23andme_PharmGKB_evidence.tsv', sep='\t', index=False)
+    #part 5: A person's report
+    genotypes = read_genotypes("data/customer_genotypes.txt")
+    report = person_report(strong_ev,genotypes,parse_alleles,carrier_status)
+    report.to_csv('23andme_PharmGKB_report.tsv', sep='\t', index=False)
+    print("ran")
+
+
+
+if __name__ == "__main__":
+    main()
