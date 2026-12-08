@@ -1,0 +1,42 @@
+BIOINF 575 - Class project - contributions
+Team:     7
+Project:  Project 1
+Members:  Sally Alma'ani, Lauren Jeffery, Davis Sineath
+
+
+TEAM ANSWERS (the last task of your project page, 2-3 sentences each)
+a. <...>
+b. It seems as though statins like atorvastatin, pravastatin, and simvastatin will not work
+well for this individual. These statins show reports of decreased efficacy with strong evidence
+(1A) associated with this person's genotype. Warfarin, an anti-coagulant, may be more effective 
+for this patient, however. While reports are somewhat mixed, it seems like the majority of SNPs
+carried by this patient confer increased efficacy of warfarin with strong evidence (also 1A).
+Fluvastatin may also be more effective, for the same reason. 
+
+
+MEMBER: <name>                    (one block for each member)
+Feature question:  <one sentence>
+Feature answer:    <2-3 sentences: what your result shows, and one limit>
+Reflection (1-2 sentences each):
+1. The hardest problem in your code, and how you solved it:  <...>
+2. What you learned:  <...>
+3. A question you would answer next:  <...>
+Sources and AI:  <code you adapted (link), AI tools you used and for what, or "none">
+
+MEMBER: Lauren Jeffery
+Feature question:  How many genes are associated with both decreased effectivity and toxicity?
+Feature answer:    There are genes that are associated with both decreased effectivity and toxicity. Around 10% of genes where at least 50% of reports 
+indicate decreases in drug efficacy also have reports associating them with drug toxicity, which I find intriguing, as the typical expectation is that 
+toxicity is associated with greater drug impact. However, my 50% threshold for considering a drug to be 'associated with decreased efficacy' is fairly
+lenient and arbitrarily chosen, so it's possible that those toxicity reports are actually associated with experiments/samples where a specific gene/drug
+combination results in increased efficacy of the drug, and therefore toxicity. 
+Reflection (1-2 sentences each):
+1. The hardest problem in your code, and how you solved it: Writing the unit tests was the most challenging part of the code for me. This is because I had
+to hand-write a number of dataframes to test functions that merge and order dataframes, so small mistakes in 
+2. What you learned: I learned a number of helpful commands/properties, especially for error handling, which I find challenging. Many of my functions involve
+merging dataframes, and a helpful error to be able to raise is an unsuccessful merge error, which should arise if the output of a merge function is empty. 
+This is complicated and clunky to write without the use of the .empty property, which report whether the dataframe is empty or not as a boolean, making it simple
+to use in an if/raise error statement. 
+3. A question you would answer next:  
+Sources and AI:  <code you adapted (link), AI tools you used and for what, or "none">
+
