@@ -315,19 +315,30 @@ def strongest_evidence(map_table, clinical):
     if len(clinical.columns) != 4:
         raise ValueError("Wrong number of columns in clinical variants file. Is that the right file?")
 
-    map_table = split_column(map_table, "Drug(s)")
-    map_table["Drug(s)"] = map_table["Drug(s)"].str.strip() #cleaning input to be safe
+    map_table_copy = map_table.copy()
+    map_table_clean = split_column(map_table_copy, "Drug(s)")
+    print(map_table_clean)
+    print("finished print after split_column")
+    #map_table_clean["Drug(s)"] = map_table_clean["Drug(s)"].str.strip() #cleaning input to be safe
+    print(map_table_clean)
+    print("finished print after stripping white space from Drug(s)")
 
     clinical_kept = clinical[["Variant","Evidence","Drug"]] #saving clinvar cols needed
 
+    print(map_table_clean)
+    print()
+    print(clinical_kept)
+    print()
     merged_df = pd.merge(
-        map_table,
+        map_table_clean,
         clinical_kept,
         left_on=["dbSNP_ID","Drug(s)"],
         right_on=["Variant","Drug"],
         how="inner"
     )
-
+    print(map_table_clean)
+    print(map_table)
+    print("merged_df")
     if merged_df.empty:
         raise ValueError("Merged dataframe is empty. Make sure inputs have matching values in matched columns.")
 
@@ -426,6 +437,9 @@ def parse_alleles(input_string):
 
     Ghost suggestions enabled in VSCode.
     """
+    accepted_values = "AGCT +"
+    if input_string not in accepted_values:
+        print(ValueError("Non-nucleotide value in allele."))
     split_string = input_string.upper().strip().replace(" ","")
     split_string = split_string.split("+")
     return split_string
@@ -540,7 +554,7 @@ def make_percent_dicts(mapped_clinical):
     for gene in effect_counts:
         decreased_count = effect_counts[gene].count("decreased")
         percent_decreased_effect = round((decreased_count / (len(effect_counts[gene])) * 100),2)
-        if percent_decreased_effect > 0:
+        if percent_decreased_effect > 50:
             percent_decreased_effect_dict[gene] = percent_decreased_effect
 
     #create dictionaries {Gene: % of type reports that are "toxicity"} and {Gene: % of type reports that are "efficacy"}
@@ -564,12 +578,13 @@ def make_assoc_table(pct_decreased_effect_dict, pct_toxicity_dict, pct_efficacy_
 
     Sources: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.transpose.html <- manipulating DF
     https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html?highlight=sort_values <- sorting values
+    https://www.geeksforgeeks.org/python/python-test-for-empty-dictionary-value-list/ <- error handling
     """
+    shared_keys = set(pct_decreased_effect_dict.keys()) & set(pct_toxicity_dict.keys())
+    if len(shared_keys) == 0:
+        raise ValueError("pct_decreased_effect_dict does not match pct_toxicity_dict. Make sure all dictionaries come from the same mapped_clinical table. .")
     if len(pct_toxicity_dict) != len(pct_efficacy_dict):
         raise ValueError("pct_toxicity_dictionary does not match pct_efficacy_dictionary. Make sure all dictionaries come from the same mapped_clinical table.")
-
-    if set(pct_decreased_effect_dict.keys()) not in set(pct_toxicity_dict.keys()):
-        raise ValueError("pct_decreased_effect_dictionary keys do not match pct_toxicity_dictionary keys. Make sure all dictionaries come from the same mapped_clinical table.")
     
     assoc_dict = {}
 
@@ -604,10 +619,10 @@ def main(in_dir, out_dir):
     CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
     GENOTYPE_COLNAMES = ["rsid","chromosome","position","genotype"]
     #files as variables
-    chip_file = in_dir+"/23andme_v5_hg19_ref.txt.gz"
-    pharmgkb_file = in_dir+"/var_drug_ann.tsv"
-    clinvar_file = in_dir+"/clinicalVariants.tsv"
-    genotypes_file = in_dir+"/customer_genotypes.txt"
+    chip_file = in_dir+"23andme_v5_hg19_ref.txt.gz"
+    pharmgkb_file = in_dir+"var_drug_ann.tsv"
+    clinvar_file = in_dir+"clinicalVariants.tsv"
+    genotypes_file = in_dir+"customer_genotypes.txt"
 
     #task 1: on the chip
     chip = read_chip(CHIP_FILE)
@@ -617,30 +632,23 @@ def main(in_dir, out_dir):
     #task 2: drug efficacy
     eff = filter_associations(merged)
     eff_filt = eff[["dbSNP_ID","Gene","Drug(s)","Direction of effect","Sentence","ALLELE_PharmGKB","ALLELE_23andme"]]
-    eff_filt.to_csv(out_dir+'/23andme_PharmGKB_map.tsv', sep='\t', index=False)
+    eff_filt.to_csv(out_dir+'23andme_PharmGKB_map.tsv', sep='\t', index=False)
     #task 3: what the chip misses
     pgx_eff = pd.read_csv(PHARMGKB_FILE, sep='\t', quoting=csv.QUOTE_NONE)
     cov = coverage_per_gene(pgx_eff, chip)
-    cov.to_csv(out_dir+'/23andme_PharmGKB_coverage.tsv', sep='\t', index=False)
+    cov.to_csv(out_dir+'23andme_PharmGKB_coverage.tsv', sep='\t', index=False)
     plot_coverage(cov, 'project1_coverage.png')
     #part 4: strongest evidence
     clinvar = read_clinical_variants(CLINVAR_FILE)
     strong_ev = strongest_evidence(eff, clinvar)
-    strong_ev.to_csv(out_dir+'/23andme_PharmGKB_evidence.tsv', sep='\t', index=False)
+    strong_ev.to_csv(out_dir+'23andme_PharmGKB_evidence.tsv', sep='\t', index=False)
     #part 5: A person's report
     genotypes = read_genotypes(GENOTYPES_FILE)
     report = person_report(strong_ev,genotypes,parse_alleles,carrier_status)
-    report.to_csv(out_dir+'/23andme_PharmGKB_report.tsv', sep='\t', index=False)
+    report.to_csv(out_dir+'23andme_PharmGKB_report.tsv', sep='\t', index=False)
     print("ran")
 
-
-
-
-if __name__ == "__main__":
-    main()
-
 ####FEATURES MAIN
-
 def run_LJ_feature(in_dir, out_dir):
     CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
     CLINVAR_FILE = in_dir+"/clinicalVariants.tsv"
@@ -648,14 +656,17 @@ def run_LJ_feature(in_dir, out_dir):
     chip = read_chip("data/23andme_v5_hg19_ref.txt.gz")
     merged=merge_chip_pharmgkb(chip,pharm)
     mapped=filter_associations(merged)
-    mapped_clinical= get_clinvar_effect(mapped_file=mapped,clinvar_file_path=CLINVAR_FILE)
+    mapped_clinical= get_clinvar_effect(mapped_file=mapped,clinvar_file_path="data/clinicalVariants.tsv")
     pct_decreased,pct_toxic,pct_effic = make_percent_dicts(mapped_clinical)
     type_effect_table,proportion=make_assoc_table(pct_decreased,pct_toxic,pct_effic)
     print(proportion)
-    type_effect_table.to_csv(out_dir+"/Decreased_genes_assoc_toxicity.csv",sep='\t', index=False)
+    type_effect_table.to_csv(out_dir+"Decreased_genes_assoc_toxicity.csv",sep='\t', index=False)
+    print("ran")
 
-if __name__ == "__run_LJ_feature__":
-    run_LJ_feature()
+
+if __name__ == "__main__":
+    main("data/","")
+    run_LJ_feature("data/","")
 
 
 ####TESTS
@@ -727,9 +738,9 @@ def test_strongest_ev_loads_cols():
     test_ev = strongest_evidence(TEST_MAPPED_FILE, TEST_CLINVAR_FILE)
     assert len(test_ev.columns) == len(COLS_FOR_STRONGEST_EV)
 
-def test_strongest_ev_order():
-    test_ev = strongest_evidence(TEST_MAPPED_FILE,TEST_CLINVAR_FILE)
-    assert test_ev["Evidence"].iloc[1] == "1A"
+def test_strongest_ev_order(TEST_MAPPED_FILE, TEST_CLINVAR_FILE):
+    test_strongest_ev = strongest_evidence(TEST_MAPPED_FILE,TEST_CLINVAR_FILE)
+    assert test_strongest_ev["Evidence"].iloc[1] == "1A"
 
 def test_read_clinical_variants_loads_cols():
     print("whoops")

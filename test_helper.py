@@ -1,0 +1,112 @@
+import re
+import csv
+import matplotlib
+import matplotlib.pyplot as plt
+import pandas as pd
+import task_helper as th
+import feature_helper as fh
+import variable_helper as vh
+
+TEST_MAPPED_FILE = pd.DataFrame({"dbSNP_ID" : ["rstest_variantA", "rstest_variantB", "rstest_variantC"],
+                                 "Gene" : ["test_geneA", "test_geneB","test_geneC"],
+                                 "Drug(s)" : ["test_drugA","test_drugB","test_drugC"],
+                                 "Direction of effect" : ["increased","increased","increased"],
+                                 "Sentence" : ["a","a","a"],
+                                 "ALLELE_PharmGKB" : ["a","a","a"],
+                                 "ALLELE_23andme" : ["a","a","t"]
+                                 })
+TEST_CLINVAR_FILE = pd.DataFrame({"Variant" : ["rstest_variantA", "rstest_variantB", "rstest_variantC"],
+                                        "Gene" : ["test_geneA", "test_geneB","test_geneC"],
+                                        "Evidence" : ["1A","1A","2B"],
+                                        "Drug" : ["test_drugA","test_drugB","test_drugC"],
+                                        })
+TEST_MERGED_MAP_CLINVAR = pd.DataFrame({"dbSNP_ID" : ["rstest1","rstest2","rstest3","rstest4"],
+                                     "Gene" : ["geneA","geneA","geneB","geneC"],
+                                     "Drug(s)" : ["drugA","drugB","drugC","drugD"],
+                                     "Direction of effect" : ["decreased","increased","decreased","decreased"],
+                                     "Type" : ["Toxicity","Efficacy","Toxicity","Efficacy"]
+                                     })
+
+COLS_FOR_STRONGEST_EV = ["dbSNP_ID", "GENE_SYMBOL", 
+                         "DRUG_NAME", "LEVEL", 
+                         "DIRECTION", "ALLELE_PharmGKB", 
+                         "SENTENCE"]
+
+
+
+def test_parse_alleles():
+    test_allele = "AA + GG"
+    test_output = parse_alleles(test_allele)
+    assert test_output == ["AA","GG"]
+
+def test_parse_allels_bad_input():
+    test_allele = "AA + NN"
+    test_output = parse_alleles(test_allele)
+
+def test_strongest_ev_loads_cols():
+    test_strongest_ev = strongest_evidence(TEST_MAPPED_FILE,TEST_CLINVAR_FILE)
+    assert len(test_strongest_ev.columns) == len(COLS_FOR_STRONGEST_EV)
+
+def test_strongest_ev_order(TEST_MAPPED_FILE, TEST_CLINVAR_FILE):
+    test_strongest_ev = strongest_evidence(TEST_MAPPED_FILE,TEST_CLINVAR_FILE)
+    assert test_strongest_ev["Evidence"].iloc[1] == "1A"
+
+def test_carrier_status_works():
+    test_result = carrier_status("GA","AG")
+    assert test_result == "yes"
+
+def test_carrier_status_identifies_failure():
+    test_result = carrier_status("GA","--")
+    assert test_result == "no call"
+
+def test_read_clinvar_loads_cols(tmp_path):
+    small_clinvar = write_clinvar_file(tmp_path, ["rstestvariant_A\ttestgene_A\tToxicity\t1A\ttestdrug_A\tneoplasms"])
+    small_read = read_clinical_variants(small_clinvar)
+    assert len(small_read.columns) == 4
+
+def test_read_clinvar_one_drug_per_line(tmp_path):
+    small_clinvar = write_clinvar_file(tmp_path, ["rstestvariant_A\ttestgene_A\tToxicity\t1A\ttestdrug_A\tneoplasms"])
+    small_read = read_clinical_variants(small_clinvar)
+    assert "," not in small_read["Drug"]
+
+def test_read_genotypes_returns_dict(tmp_path):
+    small_genotype = write_genotype_file(tmp_path, ["rsid1\tX\t10000\tAA"])
+    small_read = read_genotypes(small_genotype)
+    assert type(small_read) == dict
+
+def test_read_genotypes_removes_header(tmp_path):
+    small_genotype = write_genotype_file(tmp_path, ["rsid1\tX\t10000\tAA"])
+    small_read = read_genotypes(small_genotype)
+    assert "#" not in small_read
+
+def test_get_clinvar_effect_loads_cols(tmp_path):
+    write_clinvar_file(tmp_path, ["rstestvariant_A\ttestgene_A\tToxicity\t1A\ttestdrug_A\tneoplasms"])
+    test_merge = get_clinvar_effect(TEST_MAPPED_FILE,tmp_path+"clinvar.tsv")
+    assert len(test_merge.columns) == 5
+
+def test_get_clinvar_splits_cols(tmp_path):
+    write_clinvar_file(tmp_path, ["rstestvariant_A\ttestgene_A\tToxicity\t1A\ttestdrug_A,testdrug_B\tneoplasms"])
+    test_merge = get_clinvar_effect(TEST_MAPPED_FILE,tmp_path+"clinvar.tsv")
+    assert "," not in test_merge["Drug(s)"]
+
+def test_percent_dicts_counts_right():
+    test_dict_decreased, test_dict_toxic, test_dict_effic = make_percent_dicts(TEST_MERGED_MAP_CLINVAR)
+    assert test_dict_decreased["geneA"] == 50.0
+
+def test_percent_dicts_only_takes_decreased():
+    test_dict_decreased, test_dict_toxic, test_dict_effic = make_percent_dicts(TEST_MERGED_MAP_CLINVAR)
+    assert "geneA" in test_dict_decreased.keys()
+
+def test_make_assoc_table_loads_cols():
+    test_decrease_dict = {"geneA":100.0, "geneB":60.0, "geneC":40.0, "geneD":70.0}
+    test_toxicity_dict = {"geneA":50.0, "geneB":100.0, "geneC":0.0, "geneD":70.0}
+    test_efficacy_dict = {"geneA":50.0, "geneB":100.0, "geneC":60.0, "geneD":10.0}
+    test_assoc_table,prop = make_assoc_table(test_decrease_dict,test_toxicity_dict,test_efficacy_dict)
+    assert len(test_assoc_table.columns) == 4
+
+def test_make_assoc_table_counts_ties():
+    test_decrease_dict = {"geneA":100.0, "geneB":60.0, "geneC":40.0, "geneD":70.0}
+    test_toxicity_dict = {"geneA":50.0, "geneB":100.0, "geneC":0.0, "geneD":70.0}
+    test_efficacy_dict = {"geneA":50.0, "geneB":100.0, "geneC":60.0, "geneD":10.0}
+    test_assoc_table,prop = make_assoc_table(test_decrease_dict,test_toxicity_dict,test_efficacy_dict)
+    assert "Tied" in test_assoc_table["association"].values
