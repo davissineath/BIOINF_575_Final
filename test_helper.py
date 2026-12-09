@@ -32,27 +32,58 @@ COLS_FOR_STRONGEST_EV = ["dbSNP_ID", "GENE_SYMBOL",
                          "DIRECTION", "ALLELE_PharmGKB", 
                          "SENTENCE"]
 
+tmp_path = os.getcwd()+"/tmp/"
+print(tmp_path)
+tmp_dir = os.makedirs(tmp_path, exist_ok=True)
 
+def write_clinvar_file(tmp_path, lines):
+    """Write a small clinical variation file and return it's path.
+    Code by C. Mitrea, taken and modified from BIOINF575 homework
+    assignment 5.
+    """
+    path = tmp_path + "clinvar.tsv"
+    tmp_file = open(path,"w")
+    header = "variant\tgene\ttype\tlevel of evidence\tchemicals\tphenotypes\n"
+    tmp_file.write(header + "\n".join(lines) + "\n")
+    tmp_file.close()
+    return path
+
+def write_genotype_file(tmp_path, lines):
+    path = tmp_path + "test_genotype.tsv"
+    tmp_file = open(path,"w")
+    header = "#####comment\n#rsid\tchromosome\tposition\tgenotype\n"
+    tmp_file.write(header + "\n".join(lines) + "\n")
+    tmp_file.close()
+    return path
+
+def write_map_file(tmp_path, lines):
+    path = tmp_path + "test_mapped.tsv"
+    tmp_file = open(path,"w")
+    header = "dbSNP_ID\tGene\tDrug(s)\tDirection of effect\tSentence\tALLELE_PharmGKB\tALLELE_23andme\n"
+    tmp_file.write(header + "\n".join(lines) + "\n")
+    tmp_file.close()
+    return path
 
 def test_parse_alleles():
     test_allele = "AA + GG"
-    test_output = parse_alleles(test_allele)
+    test_output = th.parse_alleles(test_allele)
     assert test_output == ["AA","GG"]
 
-def test_parse_allels_bad_input():
-    test_allele = "AA + NN"
-    test_output = parse_alleles(test_allele)
+def test_parse_alleles_accepts_case_mismatch():
+    test_allele = "AA + ag"
+    test_output = th.parse_alleles(test_allele)
+    assert test_output == ["AA","AG"]
 
 def test_strongest_ev_loads_cols():
-    test_strongest_ev = strongest_evidence(TEST_MAPPED_FILE,TEST_CLINVAR_FILE)
+    test_strongest_ev = th.strongest_evidence(TEST_MAPPED_FILE,TEST_CLINVAR_FILE)
     assert len(test_strongest_ev.columns) == len(COLS_FOR_STRONGEST_EV)
 
 def test_strongest_ev_order(TEST_MAPPED_FILE, TEST_CLINVAR_FILE):
-    test_strongest_ev = strongest_evidence(TEST_MAPPED_FILE,TEST_CLINVAR_FILE)
+    test_strongest_ev = th.strongest_evidence(TEST_MAPPED_FILE,TEST_CLINVAR_FILE)
     assert test_strongest_ev["Evidence"].iloc[1] == "1A"
 
 def test_carrier_status_works():
-    test_result = carrier_status("GA","AG")
+    test_result = th.carrier_status("GA","AG")
     assert test_result == "yes"
 
 def test_carrier_status_identifies_failure():
@@ -61,52 +92,52 @@ def test_carrier_status_identifies_failure():
 
 def test_read_clinvar_loads_cols(tmp_path):
     small_clinvar = write_clinvar_file(tmp_path, ["rstestvariant_A\ttestgene_A\tToxicity\t1A\ttestdrug_A\tneoplasms"])
-    small_read = read_clinical_variants(small_clinvar)
+    small_read = th.read_clinical_variants(small_clinvar)
     assert len(small_read.columns) == 4
 
 def test_read_clinvar_one_drug_per_line(tmp_path):
     small_clinvar = write_clinvar_file(tmp_path, ["rstestvariant_A\ttestgene_A\tToxicity\t1A\ttestdrug_A\tneoplasms"])
-    small_read = read_clinical_variants(small_clinvar)
+    small_read = th.read_clinical_variants(small_clinvar)
     assert "," not in small_read["Drug"]
 
 def test_read_genotypes_returns_dict(tmp_path):
     small_genotype = write_genotype_file(tmp_path, ["rsid1\tX\t10000\tAA"])
-    small_read = read_genotypes(small_genotype)
+    small_read = th.read_genotypes(small_genotype)
     assert type(small_read) == dict
 
 def test_read_genotypes_removes_header(tmp_path):
     small_genotype = write_genotype_file(tmp_path, ["rsid1\tX\t10000\tAA"])
-    small_read = read_genotypes(small_genotype)
+    small_read = th.read_genotypes(small_genotype)
     assert "#" not in small_read
 
 def test_get_clinvar_effect_loads_cols(tmp_path):
     write_clinvar_file(tmp_path, ["rstestvariant_A\ttestgene_A\tToxicity\t1A\ttestdrug_A\tneoplasms"])
-    test_merge = get_clinvar_effect(TEST_MAPPED_FILE,tmp_path+"clinvar.tsv")
+    test_merge = th.get_clinvar_effect(TEST_MAPPED_FILE,tmp_path+"clinvar.tsv")
     assert len(test_merge.columns) == 5
 
 def test_get_clinvar_splits_cols(tmp_path):
     write_clinvar_file(tmp_path, ["rstestvariant_A\ttestgene_A\tToxicity\t1A\ttestdrug_A,testdrug_B\tneoplasms"])
-    test_merge = get_clinvar_effect(TEST_MAPPED_FILE,tmp_path+"clinvar.tsv")
+    test_merge = th.get_clinvar_effect(TEST_MAPPED_FILE,tmp_path+"clinvar.tsv")
     assert "," not in test_merge["Drug(s)"]
 
 def test_percent_dicts_counts_right():
-    test_dict_decreased, test_dict_toxic, test_dict_effic = make_percent_dicts(TEST_MERGED_MAP_CLINVAR)
+    test_dict_decreased, test_dict_toxic, test_dict_effic = th.make_percent_dicts(TEST_MERGED_MAP_CLINVAR)
     assert test_dict_decreased["geneA"] == 50.0
 
 def test_percent_dicts_only_takes_decreased():
-    test_dict_decreased, test_dict_toxic, test_dict_effic = make_percent_dicts(TEST_MERGED_MAP_CLINVAR)
+    test_dict_decreased, test_dict_toxic, test_dict_effic = th.make_percent_dicts(TEST_MERGED_MAP_CLINVAR)
     assert "geneA" in test_dict_decreased.keys()
 
 def test_make_assoc_table_loads_cols():
     test_decrease_dict = {"geneA":100.0, "geneB":60.0, "geneC":40.0, "geneD":70.0}
     test_toxicity_dict = {"geneA":50.0, "geneB":100.0, "geneC":0.0, "geneD":70.0}
     test_efficacy_dict = {"geneA":50.0, "geneB":100.0, "geneC":60.0, "geneD":10.0}
-    test_assoc_table,prop = make_assoc_table(test_decrease_dict,test_toxicity_dict,test_efficacy_dict)
+    test_assoc_table,prop = th.make_assoc_table(test_decrease_dict,test_toxicity_dict,test_efficacy_dict)
     assert len(test_assoc_table.columns) == 4
 
 def test_make_assoc_table_counts_ties():
     test_decrease_dict = {"geneA":100.0, "geneB":60.0, "geneC":40.0, "geneD":70.0}
     test_toxicity_dict = {"geneA":50.0, "geneB":100.0, "geneC":0.0, "geneD":70.0}
     test_efficacy_dict = {"geneA":50.0, "geneB":100.0, "geneC":60.0, "geneD":10.0}
-    test_assoc_table,prop = make_assoc_table(test_decrease_dict,test_toxicity_dict,test_efficacy_dict)
+    test_assoc_table,prop = th.make_assoc_table(test_decrease_dict,test_toxicity_dict,test_efficacy_dict)
     assert "Tied" in test_assoc_table["association"].values
