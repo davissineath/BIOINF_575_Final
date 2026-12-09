@@ -114,7 +114,7 @@ CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
 GENOTYPE_COLNAMES = ["rsid","chromosome","position","genotype"]
 
 #Load
-def read_chip(path, col_rename_dict=CHIP_COL_RENAMES): 
+def read_chip(path, col_rename_dict): 
     """Return a DataFrame from a chip file"""
     try: 
         df = pd.read_csv(
@@ -128,7 +128,7 @@ def read_chip(path, col_rename_dict=CHIP_COL_RENAMES):
     df = df.rename(columns=col_rename_dict)
     return df
 
-def read_pharmgkb(path, pharmgkb=PHARMKGB_COL_RENAMES): 
+def read_pharmgkb(path, pharmgkb): 
     """Return a DataFrame from the Annotation File"""
     try:
         df = pd.read_csv(
@@ -157,13 +157,12 @@ def split_column(df, col):
 def merge_chip_pharmgkb(
         chip, 
         pgx, 
-        left_on="dbSNP_ID", 
-        right_on="Variant/Haplotypes", 
-        cols_to_keep=MERGED_COLNAMES): 
+        left_on, 
+        right_on, 
+        cols_to_keep): 
     """
-    Merge the Chip Table with the Annotation table on the
-    dsSNP_ID/Variant. It will keep the following columns in
-    the cols_to_keep list.
+    Merge two tables on left_on and right_on. It will keep the 
+    columns in the cols_to_keep list.
     """
     if left_on not in chip.columns: 
         raise KeyError("left_on not in chip")
@@ -635,16 +634,14 @@ def main(in_dir, out_dir):
     CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
     GENOTYPE_COLNAMES = ["rsid","chromosome","position","genotype"]
     #files as variables
-    chip_file = in_dir+"23andme_v5_hg19_ref.txt.gz"
-    pharmgkb_file = in_dir+"var_drug_ann.tsv"
-    clinvar_file = in_dir+"clinicalVariants.tsv"
-    genotypes_file = in_dir+"customer_genotypes.txt"
+
 
     #task 1: on the chip
-    chip = read_chip(CHIP_FILE)
-    pharmgkb = read_pharmgkb(PHARMGKB_FILE)
+    chip = read_chip(CHIP_FILE, CHIP_COL_RENAMES)
+    pharmgkb = read_pharmgkb(PHARMGKB_FILE, PHARMKGB_COL_RENAMES)
     vars_split_pharmgkb = split_column(pharmgkb, 'Variant/Haplotypes')
-    merged = merge_chip_pharmgkb(chip, vars_split_pharmgkb)
+    merged = merge_chip_pharmgkb(chip, vars_split_pharmgkb, "dbSNP_ID", "Variant/Haplotypes", MERGED_COLNAMES)
+
     #task 2: drug efficacy
     eff = filter_associations(merged)
     eff_filt = eff[["dbSNP_ID","Gene","Drug(s)","Direction of effect","Sentence","ALLELE_PharmGKB","ALLELE_23andme"]]
@@ -668,9 +665,9 @@ def main(in_dir, out_dir):
 def run_LJ_feature(in_dir, out_dir):
     CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
     CLINVAR_FILE = in_dir+"/clinicalVariants.tsv"
-    pharm = read_pharmgkb("data/var_drug_ann.tsv")
-    chip = read_chip("data/23andme_v5_hg19_ref.txt.gz")
-    merged=merge_chip_pharmgkb(chip,pharm)
+    pharm = read_pharmgkb(PHARMGKB_FILE, PHARMKGB_COL_RENAMES)
+    chip = read_chip(CHIP_FILE, CHIP_COL_RENAMES)
+    merged=merge_chip_pharmgkb(chip,pharm, "dbSNP_ID", "Variant/Haplotypes", MERGED_COLNAMES)
     mapped=filter_associations(merged)
     mapped_clinical= get_clinvar_effect(mapped_file=mapped,clinvar_file_path="data/clinicalVariants.tsv")
     pct_decreased,pct_toxic,pct_effic = make_percent_dicts(mapped_clinical)
