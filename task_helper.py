@@ -225,18 +225,11 @@ def strongest_evidence(map_table, clinical):
 
     map_table_copy = map_table.copy()
     map_table_clean = split_column(map_table_copy, "Drug(s)")
-    print(map_table_clean)
-    print("finished print after split_column")
+    
     #map_table_clean["Drug(s)"] = map_table_clean["Drug(s)"].str.strip() #cleaning input to be safe
-    print(map_table_clean)
-    print("finished print after stripping white space from Drug(s)")
-
+    
     clinical_kept = clinical[["Variant","Evidence","Drug"]] #saving clinvar cols needed
 
-    print(map_table_clean)
-    print()
-    print(clinical_kept)
-    print()
     merged_df = pd.merge(
         map_table_clean,
         clinical_kept,
@@ -244,9 +237,7 @@ def strongest_evidence(map_table, clinical):
         right_on=["Variant","Drug"],
         how="inner"
     )
-    print(map_table_clean)
-    print(map_table)
-    print("merged_df")
+
     if merged_df.empty:
         raise ValueError("Merged dataframe is empty. Make sure inputs have matching values in matched columns.")
 
