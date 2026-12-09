@@ -66,8 +66,8 @@
 """
 
 import re
+import os
 import csv
-import matplotlib
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -287,20 +287,36 @@ def carrier_status(input_statusA, input_statusB):
     unknown = ALLELE_PharmGKB doesn't work.
     Used VSCode chat function to troubleshoot this function. Ghost suggestions enabled. 
     """
-    if type(input_statusA) is not list and type(input_statusA) is not str:
-        raise ValueError("Incorrect data type. Make sure your genotypes are lists or strings.")
-    if type(input_statusB) is not list and type(input_statusB) is not str:
-        raise ValueError("Incorrect data type. Make sure your genotypes are lists or strings.")
+    if type(input_statusA) is not list:
+        raise ValueError("Incorrect data type. Make sure your genotypes are lists.")
+    if type(input_statusB) is not list:
+        raise ValueError("Incorrect data type. Make sure your genotypes are lists.")
     
-    accepted_values = "ACGT +"
-    rev_stat_B = input_statusB[::-1] #reversing status A
-    if str(input_statusB) in str(input_statusA):
-        return "yes"
-    if str(rev_stat_B) in str(input_statusA):
-        return "yes"
-    if str(input_statusB) == "--":
+    # accepted_values = "ACGT +"
+    # rev_stat_B = input_statusB[::-1] #reversing status A
+
+    # if str(input_statusB) in str(input_statusA):
+    #     return "yes"
+    # if str(rev_stat_B) in str(input_statusA):
+    #     return "yes"
+    # if str(input_statusB) == "--":
+    #     return "no call"
+    # if str(input_statusB) not in accepted_values:
+    #     return "unknown"
+    # else:
+    #     return "no"
+    
+    input_statusA = [allele.upper() for allele in input_statusA]
+    input_statusB = [allele.upper() for allele in input_statusB]
+
+    if input_statusB == ["--"]:
         return "no call"
-    if str(input_statusB) not in accepted_values:
+    elif any(allele in input_statusA for allele in input_statusB):
+        return "yes"
+    elif any(allele[::-1] in input_statusA for allele in input_statusB
+        if all(char in "ACGT" for char in allele)):
+        return "yes"
+    elif any(char not in "ACGT" for allele in input_statusB for char in allele):
         return "unknown"
     else:
         return "no"
@@ -443,17 +459,15 @@ def person_report(evidence, genotypes, parse_alleles, carrier_status):
     A rsID missing from the person's file gets GENOTYPE "--" (no call).
     """
     report = evidence.copy()
-    report["GENOTYPE"] = [
+    report["Genotype"] = [
         str(genotypes.get(str(rsid).strip(), "--")).strip() or "--"
         for rsid in report["dbSNP_ID"]
     ]
-    report["CARRIER"] = [
-        carrier_status(genotype, parse_alleles(str(allele)))
-        for genotype, allele in zip(report["GENOTYPE"], report["ALLELE_PharmGKB"])
+    report["Carrier"] = [
+        carrier_status(list(genotype), parse_alleles(str(allele)))
+        for genotype, allele in zip(report["Genotype"], report["ALLELE_PharmGKB"])
     ]
-    #columns = ["dbSNP_ID", "GENE_SYMBOL", "DRUG_NAME", "LEVEL", "DIRECTION",
-    #           "ALLELE_PharmGKB", "GENOTYPE", "CARRIER"]
-    columns = ["dbSNP_ID","Gene","Drug(s)","Evidence","Direction of effect"]
+    columns = ["dbSNP_ID","Gene", "Genotype","Drug(s)","Evidence","Direction of effect", "Carrier"]
     return report[columns]
 
 def parse_alleles(input_string):
@@ -465,10 +479,12 @@ def parse_alleles(input_string):
     """
     if type(input_string) is not str:
         raise ValueError("Allele input must be a string.")
-    accepted_values = "AaGgCcTt +"
-    if input_string not in accepted_values:
-        print(ValueError("Non-nucleotide value in allele."))
-    split_string = input_string.upper().strip().replace(" ","")
+    
+    # accepted_values = "AaGgCcTt +" # I think this prints all the time and filtering happens downstread
+    # if input_string not in accepted_values:
+    #     print(ValueError("Non-nucleotide value in allele."))
+    
+    split_string = input_string.upper().strip().replace(" ","") 
     split_string = split_string.split("+")
     return split_string
 
