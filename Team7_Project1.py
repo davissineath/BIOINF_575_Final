@@ -92,60 +92,8 @@ PHARMGKB_FILE = "data/var_drug_ann.tsv"
 CLINVAR_FILE = "data/clinicalVariants.tsv"
 GENOTYPES_FILE = "data/customer_genotypes.txt"
 
-CHIP_COLNAMES = []
-PGX_COLNAMES = []
-CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
-GENOTYPE_COLNAMES = ["rsid","chromosome","position","genotype"]
-
-#Load
-def read_chip(path): 
-    """Return a DataFrame from a chip file"""
-    df = pd.read_csv(
-            path, 
-            sep='\t', 
-            names = ['CHR', 'POS', 'dbSNP_ID', 'ALLELE'],
-            header=None
-            )
-    df = df.rename(columns={'ALLELE': 'ALLELE_23andme'})
-    return df
-
-def read_pharmgkb(path): 
-    """Return a DataFrame from the Annotation File"""
-    df = pd.read_csv(
-            path, 
-            sep ='\t',
-            quoting=csv.QUOTE_NONE
-            )
-    df = df.rename(columns={'Alleles': 'ALLELE_PharmGKB'})
-    return df
-
-def split_column(df, col):
-    """
-    For DataFrames that have a column that contain more than 1
-    variant, split each variant (using ',' as the key) into 
-    individual rows
-    """
-    df[col] = df[col].str.split(',')
-    df = df.explode(col)
-    return df
-
-def merge_chip_pharmgkb(chip, pgx): 
-    """
-    Merge the Chip Table with the Annotation table on the
-    dsSNP_ID/Variant. It will keep the following columns: 
-    dbSNP_ID, GENE_SYMBOL, DRUG_NAME, PMID, PHENOTYPE_CATEGORY, 
-    SIGNIFICANCE, ASSOCIATED, DIRECTION, NOTES, SENTENCE, 
-    ALLELE_PharmGKB, and ALLELE_23andme.
-    """
-    merged_df = pd.merge(
-                chip, 
-                pgx, 
-                left_on="dbSNP_ID", 
-                right_on="Variant/Haplotypes", 
-                how="inner"
-                )
-
-    cols_to_keep = [
+CHIP_COLNAMES = ['CHR', 'POS', 'dbSNP_ID', 'ALLELE']
+MERGED_COLNAMES = [
         'dbSNP_ID', 
         'Gene',
         'Drug(s)', 
@@ -159,6 +107,81 @@ def merge_chip_pharmgkb(chip, pgx):
         'ALLELE_PharmGKB', 
         'ALLELE_23andme'
     ]
+CHIP_COL_RENAMES = {'ALLELE': 'ALLELE_23andme'}
+PHARMKGB_COL_RENAMES = {'Alleles': 'ALLELE_PharmGKB'}
+
+CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
+GENOTYPE_COLNAMES = ["rsid","chromosome","position","genotype"]
+
+#Load
+def read_chip(path, col_rename_dict=CHIP_COL_RENAMES): 
+    """Return a DataFrame from a chip file"""
+    try: 
+        df = pd.read_csv(
+                path, 
+                sep='\t', 
+                names = CHIP_COLNAMES,
+                header=None
+                )
+    except FileNotFoundError:
+        raise FileNotFoundError("File does not exist.")
+    df = df.rename(columns=col_rename_dict)
+    return df
+
+def read_pharmgkb(path, pharmgkb=PHARMKGB_COL_RENAMES): 
+    """Return a DataFrame from the Annotation File"""
+    try:
+        df = pd.read_csv(
+                path, 
+                sep ='\t',
+                quoting=csv.QUOTE_NONE
+                )
+    except FileNotFoundError:
+        raise FileNotFoundError("File does not exist.")
+    df = df.rename(columns=pharmgkb)
+    return df
+
+def split_column(df, col):
+    """
+    For DataFrames that have a column that contain more than 1
+    variant, split each variant (using ',' as the key) into 
+    individual rows
+    """
+    if col not in df.columns: 
+        raise KeyError("Column not in df.columns")
+    
+    df[col] = df[col].str.split(',')
+    df = df.explode(col)
+    return df
+
+def merge_chip_pharmgkb(
+        chip, 
+        pgx, 
+        left_on="dbSNP_ID", 
+        right_on="Variant/Haplotypes", 
+        cols_to_keep=MERGED_COLNAMES): 
+    """
+    Merge the Chip Table with the Annotation table on the
+    dsSNP_ID/Variant. It will keep the following columns in
+    the cols_to_keep list.
+    """
+    if left_on not in chip.columns: 
+        raise KeyError("left_on not in chip")
+    if right_on not in pgx.columns: 
+        raise KeyError("right_on not in columns")
+    
+    merged_df = pd.merge(
+                chip, 
+                pgx, 
+                left_on=left_on, 
+                right_on=right_on, 
+                how="inner"
+                )
+
+    try: 
+        merged_df = merged_df.loc[:, cols_to_keep]
+    except KeyError: 
+        raise KeyError("A value in cols_to_keep was not found")
     
     return merged_df.loc[:, cols_to_keep]
 
