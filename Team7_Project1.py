@@ -107,29 +107,39 @@ MERGED_COLNAMES = [
         'ALLELE_PharmGKB', 
         'ALLELE_23andme'
     ]
-CHIP_COL_RENAMES = {'ALLELE': 'ALLELE_23andme'}
-PHARMKGB_COL_RENAMES = {'Alleles': 'ALLELE_PharmGKB'}
 
 CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
 GENOTYPE_COLNAMES = ["rsid","chromosome","position","genotype"]
 
 #Load
-def read_chip(path, col_rename_dict): 
-    """Return a DataFrame from a chip file"""
+def read_chip(path, columns, col_rename_dict=None): 
+    """ Return a DataFrame from a chip file
+    
+    Gets the DataFrame from a tsv file (path)
+    with column names from columns. Use 
+    col_rename_dict if renaming a column(s). 
+    """
     try: 
         df = pd.read_csv(
                 path, 
                 sep='\t', 
-                names = CHIP_COLNAMES,
+                names = columns,
                 header=None
                 )
     except FileNotFoundError:
         raise FileNotFoundError("File does not exist.")
-    df = df.rename(columns=col_rename_dict)
+
+    if col_rename_dict: 
+        df = df.rename(columns=col_rename_dict)
+
     return df
 
-def read_pharmgkb(path, pharmgkb): 
-    """Return a DataFrame from the Annotation File"""
+def read_pharmgkb(path, col_rename_dict=None): 
+    """Return a DataFrame from the Annotation File
+    
+    Gets the DataFrame from a tsv file (path). 
+    Use col_rename_dict if renaming a column(s).
+    """
     try:
         df = pd.read_csv(
                 path, 
@@ -138,7 +148,10 @@ def read_pharmgkb(path, pharmgkb):
                 )
     except FileNotFoundError:
         raise FileNotFoundError("File does not exist.")
-    df = df.rename(columns=pharmgkb)
+    
+    if col_rename_dict: 
+            df = df.rename(columns=col_rename_dict)
+
     return df
 
 def split_column(df, col):
@@ -628,17 +641,9 @@ def make_assoc_table(pct_decreased_effect_dict, pct_toxicity_dict, pct_efficacy_
 
 #main()
 def main(in_dir, out_dir):
-    #assigning colnames for each data file type used in this function.
-    CHIP_COLNAMES = []
-    PGX_COLNAMES = []
-    CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
-    GENOTYPE_COLNAMES = ["rsid","chromosome","position","genotype"]
-    #files as variables
-
-
     #task 1: on the chip
-    chip = read_chip(CHIP_FILE, CHIP_COL_RENAMES)
-    pharmgkb = read_pharmgkb(PHARMGKB_FILE, PHARMKGB_COL_RENAMES)
+    chip = read_chip(in_dir+CHIP_FILE, CHIP_COLNAMES, {'ALLELE': 'ALLELE_23andme'})
+    pharmgkb = read_pharmgkb(in_dir+PHARMGKB_FILE, {'Alleles': 'ALLELE_PharmGKB'})
     vars_split_pharmgkb = split_column(pharmgkb, 'Variant/Haplotypes')
     merged = merge_chip_pharmgkb(chip, vars_split_pharmgkb, "dbSNP_ID", "Variant/Haplotypes", MERGED_COLNAMES)
 
@@ -646,27 +651,31 @@ def main(in_dir, out_dir):
     eff = filter_associations(merged)
     eff_filt = eff[["dbSNP_ID","Gene","Drug(s)","Direction of effect","Sentence","ALLELE_PharmGKB","ALLELE_23andme"]]
     eff_filt.to_csv(out_dir+'23andme_PharmGKB_map.tsv', sep='\t', index=False)
+
     #task 3: what the chip misses
-    pgx_eff = pd.read_csv(PHARMGKB_FILE, sep='\t', quoting=csv.QUOTE_NONE)
+    pgx_eff = pd.read_csv(in_dir+PHARMGKB_FILE, sep='\t', quoting=csv.QUOTE_NONE)
     cov = coverage_per_gene(pgx_eff, chip)
     cov.to_csv(out_dir+'23andme_PharmGKB_coverage.tsv', sep='\t', index=False)
     plot_coverage(cov, 'project1_coverage.png')
+
     #part 4: strongest evidence
-    clinvar = read_clinical_variants(CLINVAR_FILE)
+    clinvar = read_clinical_variants(in_dir+CLINVAR_FILE)
     strong_ev = strongest_evidence(eff, clinvar)
     strong_ev.to_csv(out_dir+'23andme_PharmGKB_evidence.tsv', sep='\t', index=False)
+
     #part 5: A person's report
     genotypes = read_genotypes(GENOTYPES_FILE)
     report = person_report(strong_ev,genotypes,parse_alleles,carrier_status)
     report.to_csv(out_dir+'23andme_PharmGKB_report.tsv', sep='\t', index=False)
+
     print("ran")
 
 ####FEATURES MAIN
 def run_LJ_feature(in_dir, out_dir):
     CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
     CLINVAR_FILE = in_dir+"/clinicalVariants.tsv"
-    pharm = read_pharmgkb(PHARMGKB_FILE, PHARMKGB_COL_RENAMES)
-    chip = read_chip(CHIP_FILE, CHIP_COL_RENAMES)
+    pharm = read_pharmgkb(PHARMGKB_FILE, {'Alleles': 'ALLELE_PharmGKB'})
+    chip = read_chip(CHIP_FILE, CHIP_COLNAMES, {'ALLELE': 'ALLELE_23andme'})
     merged=merge_chip_pharmgkb(chip,pharm, "dbSNP_ID", "Variant/Haplotypes", MERGED_COLNAMES)
     mapped=filter_associations(merged)
     mapped_clinical= get_clinvar_effect(mapped_file=mapped,clinvar_file_path="data/clinicalVariants.tsv")
@@ -678,8 +687,8 @@ def run_LJ_feature(in_dir, out_dir):
 
 
 if __name__ == "__main__":
-    main("data/","")
-    run_LJ_feature("data/","")
+    main("./","")
+    run_LJ_feature("./","")
 
 
 ####TESTS
