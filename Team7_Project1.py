@@ -305,7 +305,7 @@ def carrier_status(input_statusA, input_statusB):
     #     return "unknown"
     # else:
     #     return "no"
-    
+
     input_statusA = [allele.upper() for allele in input_statusA]
     input_statusB = [allele.upper() for allele in input_statusB]
 
@@ -655,6 +655,71 @@ def make_assoc_table(pct_decreased_effect_dict, pct_toxicity_dict, pct_efficacy_
     proportions_each_type = type_effect_table["association"].value_counts(normalize=True)
     return type_effect_table, proportions_each_type
 
+# Davis' Features
+def parse_sentence(sentence):
+    """
+    Extract associated alleles and the direction of response
+    from an annotation sentence
+    
+    Regular expression searches formated using Codex.
+
+    Author: Davis Sineath 
+    """
+    if type(sentence) is not str:
+        raise ValueError("Sentence must be a string.")
+
+    allele_match = re.search(
+        r"\bgenotypes?\s+([ACGT]+(?:\s*\+\s*[ACGT]+)*)\b",
+        sentence[:25], # Hacky but assumes the allele of interest is mentioned first
+        re.IGNORECASE
+    )
+    if allele_match is None:
+        allele_match = re.search(
+                r"\ballele?\s+([ACGT]+(?:\s*\+\s*[ACGT]+)*)\b",
+                sentence[:25],
+                re.IGNORECASE
+            )
+
+    direction_match = re.search(
+        r"\b(increased|decreased)\b",
+        sentence,
+        re.IGNORECASE
+    )
+
+    alleles = allele_match.group(1) if allele_match else None
+    direction = direction_match.group(1).lower() if direction_match else None
+
+    return alleles, direction 
+
+def compare_sentence_consense(evidence, sentence_col, allele_col='ALLELE_PharmGKB'):
+    """
+    For every entry in the evidence report, we check if the sentence mentions an 
+    allele increasing or decreasing. If the direction does not match the consensus 
+    we output the evidence row with what the parser found for genotype and direction.
+
+    Returns: 
+
+    All columns of evidence table plus parsed allele and parsed genotype for directions
+    that disagree. 
+
+    Author: Davis Sineath
+    """
+    sentence_parsed = evidence.copy()
+    sentence_parsed[['parsed allele', 'parsed direction']] = (
+        evidence[sentence_col].apply(parse_sentence).apply(pd.Series))
+
+    allele_no_match = (
+            sentence_parsed[allele_col] != sentence_parsed['parsed allele']
+    )
+
+    direction_mismatch = (
+        sentence_parsed['Direction of effect'] != sentence_parsed['parsed direction']
+    )
+
+    mismatched_rows = sentence_parsed.loc[allele_no_match|direction_mismatch]
+    return mismatched_rows
+
+
 #main()
 def main(in_dir, out_dir):
     #task 1: on the chip
@@ -683,6 +748,10 @@ def main(in_dir, out_dir):
     genotypes = read_genotypes(GENOTYPES_FILE)
     report = person_report(strong_ev,genotypes,parse_alleles,carrier_status)
     report.to_csv(out_dir+'23andme_PharmGKB_report.tsv', sep='\t', index=False)
+
+    # Davis Feature
+    mismatched_rows = compare_sentence_consense(strong_ev, 'Sentence')
+    # print(mismatched_rows)
 
     print("ran")
 
