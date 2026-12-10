@@ -480,12 +480,10 @@ def parse_alleles(input_string):
     if type(input_string) is not str:
         raise ValueError("Allele input must be a string.")
     
-    # accepted_values = "AaGgCcTt +" # I think this prints all the time and filtering happens downstread
-    # if input_string not in accepted_values:
-    #     print(ValueError("Non-nucleotide value in allele."))
-    
     split_string = input_string.upper().strip().replace(" ","") 
     split_string = split_string.split("+")
+    if "+" in split_string:
+                raise ValueError("Split failed. Check input.")
     return split_string
 
 #PLOT
