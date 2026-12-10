@@ -87,7 +87,7 @@ def test_carrier_status_works():
     assert test_result == "yes"
 
 def test_carrier_status_identifies_failure():
-    test_result = carrier_status("GA","--")
+    test_result = th.carrier_status("GA","--")
     assert test_result == "no call"
 
 def test_read_clinvar_loads_cols(tmp_path):
