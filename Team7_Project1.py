@@ -118,6 +118,8 @@ def read_chip(path, columns, col_rename_dict=None):
     Gets the DataFrame from a tsv file (path)
     with column names from columns. Use 
     col_rename_dict if renaming a column(s). 
+
+    Author: Davis Sineath
     """
     try: 
         df = pd.read_csv(
@@ -139,6 +141,8 @@ def read_pharmgkb(path, col_rename_dict=None):
     
     Gets the DataFrame from a tsv file (path). 
     Use col_rename_dict if renaming a column(s).
+
+    Author: Davis Sineath
     """
     try:
         df = pd.read_csv(
@@ -159,13 +163,17 @@ def split_column(df, col):
     For DataFrames that have a column that contain more than 1
     variant, split each variant (using ',' as the key) into 
     individual rows
+
+    Author: Davis Sineath
     """
+
     if col not in df.columns: 
         raise KeyError("Column not in df.columns")
-    
-    df[col] = df[col].str.split(',')
-    df = df.explode(col)
-    return df
+
+    df_copy = df.copy()
+    df_copy[col] = df_copy[col].str.split(',')
+    df_copy = df_copy.explode(col)
+    return df_copy
 
 def merge_chip_pharmgkb(
         chip, 
@@ -176,6 +184,8 @@ def merge_chip_pharmgkb(
     """
     Merge two tables on left_on and right_on. It will keep the 
     columns in the cols_to_keep list.
+
+    Author: Davis Sineath
     """
     if left_on not in chip.columns: 
         raise KeyError("left_on not in chip")
@@ -291,21 +301,7 @@ def carrier_status(input_statusA, input_statusB):
         raise ValueError("Incorrect data type. Make sure your genotypes are lists.")
     if type(input_statusB) is not list:
         raise ValueError("Incorrect data type. Make sure your genotypes are lists.")
-    
-    # accepted_values = "ACGT +"
-    # rev_stat_B = input_statusB[::-1] #reversing status A
 
-    # if str(input_statusB) in str(input_statusA):
-    #     return "yes"
-    # if str(rev_stat_B) in str(input_statusA):
-    #     return "yes"
-    # if str(input_statusB) == "--":
-    #     return "no call"
-    # if str(input_statusB) not in accepted_values:
-    #     return "unknown"
-    # else:
-    #     return "no"
-    
     input_statusA = [allele.upper() for allele in input_statusA]
     input_statusB = [allele.upper() for allele in input_statusB]
 
@@ -653,6 +649,73 @@ def make_assoc_table(pct_decreased_effect_dict, pct_toxicity_dict, pct_efficacy_
     proportions_each_type = type_effect_table["association"].value_counts(normalize=True)
     return type_effect_table, proportions_each_type
 
+# Davis' Features
+def parse_sentence(sentence):
+    """
+    Extract associated alleles and the direction of response
+    from an annotation sentence
+    
+    Regular expression searches formated using Codex.
+
+    Author: Davis Sineath 
+    """
+    if type(sentence) is not str:
+        raise ValueError("Sentence must be a string.")
+
+    # First try to find "genotype" then the allele string
+    allele_match = re.search(
+        r"\bgenotypes?\s+([ACGT]+(?:\s*\+\s*[ACGT]+)*)\b",
+        sentence[:25], # Hacky but assumes the allele of interest is mentioned first
+        re.IGNORECASE
+    )
+    # if "genotype" did not yield results, try "allele"
+    if allele_match is None:
+        allele_match = re.search(
+                r"\ballele?\s+([ACGT]+(?:\s*\+\s*[ACGT]+)*)\b",
+                sentence[:25],
+                re.IGNORECASE
+            )
+
+    direction_match = re.search(
+        r"\b(increased|decreased)\b",
+        sentence,
+        re.IGNORECASE
+    )
+
+    alleles = allele_match.group(1) if allele_match else None
+    direction = direction_match.group(1).lower() if direction_match else None
+
+    return alleles, direction 
+
+def compare_sentence_consensus(evidence, sentence_col, allele_col='ALLELE_PharmGKB'):
+    """
+    For every entry in the evidence report, we check if the sentence mentions an 
+    allele increasing or decreasing. If the direction does not match the consensus 
+    we output the evidence row with what the parser found for genotype and direction.
+
+    Returns: 
+
+    All columns of evidence table plus parsed allele and parsed genotype for directions
+    that disagree. 
+
+    Author: Davis Sineath
+    """
+    sentence_parsed = evidence.copy()
+    sentence_parsed[['parsed allele', 'parsed direction']] = (
+        evidence[sentence_col].apply(parse_sentence).apply(pd.Series))
+
+    allele_no_match = (
+            sentence_parsed[allele_col] != sentence_parsed['parsed allele']
+    )
+
+    direction_mismatch = (
+        sentence_parsed['Direction of effect'] != sentence_parsed['parsed direction']
+    )
+
+    mismatched_rows = sentence_parsed.loc[allele_no_match|direction_mismatch]
+    return mismatched_rows
+
+
 #main()
 def main(in_dir, out_dir):
     #task 1: on the chip
@@ -682,6 +745,10 @@ def main(in_dir, out_dir):
     report = person_report(strong_ev,genotypes,parse_alleles,carrier_status)
     report.to_csv(out_dir+'23andme_PharmGKB_report.tsv', sep='\t', index=False)
 
+    # Davis Feature
+    mismatched_rows = compare_sentence_consensus(strong_ev, 'Sentence')
+    mismatched_rows.to_csv(out_dir+'23andme_PharmGKB_evidence_sentence_disagreement.tsv', sep='\t', index=False)
+
     print("ran")
 
 ####FEATURES MAIN
@@ -703,6 +770,7 @@ def run_LJ_feature(in_dir, out_dir):
 if __name__ == "__main__":
     main("./","")
     run_LJ_feature("./","")
+    
 
 
 ####TESTS
@@ -818,7 +886,43 @@ def test_make_assoc_table_counts_ties():
     test_assoc_table,prop = make_assoc_table(test_decrease_dict,test_toxicity_dict,test_efficacy_dict)
     assert "Tied" in test_assoc_table["association"].values()
 
+def test_mismatched_alleles():
+    test_evidence = pd.DataFrame(
+        {
+            "dbSNP_ID": "rs4149056",
+            "Gene": "SLCO1B1",
+            "Drug(s)": "fluvastatin",
+            "Direction of effect": "increased",
+            "Sentence": "Genotype G is associated with increased response to fluvastatin as compared to genotypes CC + CT.", 
+            "ALLELE_PharmGKB": "TT", 
+            "Evidence": "1A"
+        }, 
+        index=["dbSNP_ID"]
+    )	
+    mismatched_rows = compare_sentence_consensus(test_evidence, 'Sentence')
 
+    assert len(mismatched_rows) == 1
+    assert mismatched_rows["parsed allele"].iloc[0] == "G"
+    assert mismatched_rows["ALLELE_PharmGKB"].iloc[0] == "TT"
+
+def test_mismatched_directions():
+    test_evidence = pd.DataFrame(
+        {
+            "dbSNP_ID": "rs4149056",
+            "Gene": "SLCO1B1",
+            "Drug(s)": "fluvastatin",
+            "Direction of effect": "increased",
+            "Sentence": "Genotype TT is associated with decreased response to fluvastatin as compared to genotypes CC + CT.", 
+            "ALLELE_PharmGKB": "TT", 
+            "Evidence": "1A"
+        }, 
+        index=["dbSNP_ID"]
+    )	
+    mismatched_rows = compare_sentence_consensus(test_evidence, 'Sentence')
+
+    assert len(mismatched_rows) == 1
+    assert mismatched_rows["parsed direction"].iloc[0] == "decreased"
+    assert mismatched_rows["Direction of effect"].iloc[0] == "increased"
 
 
 

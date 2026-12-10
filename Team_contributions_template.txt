@@ -40,3 +40,18 @@ to use in an if/raise error statement.
 3. A question you would answer next:  
 Sources and AI:  <code you adapted (link), AI tools you used and for what, or "none">
 
+MEMBER: Davis Sineath
+Feature question:  Do the direction and genotype columns match what is in the sentence field?
+Feature answer: The results show that there is actually an almost perfect agreement between the sentence fields and the evidence columns for direction and allele. 
+The four rows that showed a mismatch only were different because the direction column and sentence fields both did not include a direction. A major limitation 
+to using a sentence parser like I used is that it is really difficult to hard code the context of the sentence to get accurate responses if the string deviates
+from the structure that is hard coded in the parser (ie "went up" instead of "increased" or changing order of appearance). 
+Reflection (1-2 sentences each):
+1. The hardest problem in my code was correctly returning the allele associated with the change and not the reference allele. To attack this, I limited the parser
+to the first section of the sentence to ensure that the subject was named before the comparison.
+2. I learned how to use the re.search function in a real application. The regular expression strings are still difficult to formulate but I think this is a great
+area to use AI. 
+3. To extend this feature, I would ask if the parser could be applied to more inputs from different sources to give the consensus table more evidence. 
+Sources and AI:  I used AI in the formulation of the regular expression strings for the parse_sentence function. I also used it to evaluate errors as I tried to 
+put together my code with the rest of the groups. Lastly, I used AI to help set up the test_helper.py file to be compatible with py_test by showing the structure 
+of the test functions and the correct call in the command line (However, I wrote the tests for my feature manually). 
