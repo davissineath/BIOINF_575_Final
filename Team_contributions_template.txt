@@ -37,8 +37,32 @@ to hand-write a number of dataframes to test functions that merge and order data
 merging dataframes, and a helpful error to be able to raise is an unsuccessful merge error, which should arise if the output of a merge function is empty. 
 This is complicated and clunky to write without the use of the .empty property, which report whether the dataframe is empty or not as a boolean, making it simple
 to use in an if/raise error statement. 
-3. A question you would answer next:  
-Sources and AI:  <code you adapted (link), AI tools you used and for what, or "none">
+3. A question you would answer next: I would be run a GO analysis on genes with alleles associated with decreased/increased efficacy of a given drug to see if there's a common
+biological pathway they all share. This could help identify alternative treatments for these drugs that perform similar functions but impact different
+pathways. 
+Sources and AI:  I used the Chat function in VSCode and ghost suggestions to troubleshoot the task functions carrier_status, read_clincial_variants, and strongest_evidence. 
+Ghost suggestions were enabled for the function parse_alleles. Throughout, Google AI overview was used to identify sources for troubleshooting written functions. Otherwise,
+I did not use AI.
+Sources are linked below:
+Sources for read_genotypes:
+https://stackoverflow.com/questions/28679930/how-to-drop-rows-from-pandas-data-frame-that-contains-a-particular-string-in-a-p
+https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_dict.html <-- not useful, ultimately -- pivoted to zip function
+https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html
+Sources for strongest_evidence:
+https://www.geeksforgeeks.org/pandas/merge-join-two-dataframes-on-multiple-columns-in-pandas/
+https://www.reddit.com/r/learnpython/comments/1dle3a2/panda_filter_multiple_columns_by_multiple_values/
+https://www.tutorialspoint.com/article/python-pandas-remove-leading-and-trailing-whitespace-from-more-than-one-column
+https://www.geeksforgeeks.org/python/python-pandas-dataframe-empty/
+Sources for parse_alleles:
+https://stackoverflow.com/questions/8270092/remove-all-whitespace-in-a-string
+Sources for make_percent_dicts:
+https://stackoverflow.com/questions/77814518/how-do-i-add-a-list-of-keys-without-valuesor-a-single-value-to-an-existing-dic
+https://stackoverflow.com/questions/50505784/convert-a-pandas-dataframe-with-repetitive-keys-to-a-dictionary
+Sources for make_assoc_table:
+https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.transpose.html
+https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html?highlight=sort_values
+https://www.geeksforgeeks.org/python/python-test-for-empty-dictionary-value-list/
+
 
 MEMBER: Davis Sineath
 Feature question:  Do the direction and genotype columns match what is in the sentence field?
