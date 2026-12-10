@@ -166,12 +166,14 @@ def split_column(df, col):
 
     Author: Davis Sineath
     """
+
     if col not in df.columns: 
         raise KeyError("Column not in df.columns")
-    
-    df[col] = df[col].str.split(',')
-    df = df.explode(col)
-    return df
+
+    df_copy = df.copy()
+    df_copy[col] = df_copy[col].str.split(',')
+    df_copy = df_copy.explode(col)
+    return df_copy
 
 def merge_chip_pharmgkb(
         chip, 
@@ -685,7 +687,7 @@ def parse_sentence(sentence):
 
     return alleles, direction 
 
-def compare_sentence_consense(evidence, sentence_col, allele_col='ALLELE_PharmGKB'):
+def compare_sentence_consensus(evidence, sentence_col, allele_col='ALLELE_PharmGKB'):
     """
     For every entry in the evidence report, we check if the sentence mentions an 
     allele increasing or decreasing. If the direction does not match the consensus 
@@ -744,8 +746,8 @@ def main(in_dir, out_dir):
     report.to_csv(out_dir+'23andme_PharmGKB_report.tsv', sep='\t', index=False)
 
     # Davis Feature
-    mismatched_rows = compare_sentence_consense(strong_ev, 'Sentence')
-    # print(mismatched_rows)
+    mismatched_rows = compare_sentence_consensus(strong_ev, 'Sentence')
+    mismatched_rows.to_csv(out_dir+'23andme_PharmGKB_evidence_sentence_disagreement.tsv', sep='\t', index=False)
 
     print("ran")
 
@@ -768,6 +770,7 @@ def run_LJ_feature(in_dir, out_dir):
 if __name__ == "__main__":
     main("./","")
     run_LJ_feature("./","")
+    
 
 
 ####TESTS
@@ -883,7 +886,35 @@ def test_make_assoc_table_counts_ties():
     test_assoc_table,prop = make_assoc_table(test_decrease_dict,test_toxicity_dict,test_efficacy_dict)
     assert "Tied" in test_assoc_table["association"].values()
 
+def test_mismatched_alleles():
+    test_evidence = pd.DataFrame(
+        {
+            "dbSNP_ID": "rs4149056",
+            "Gene": "SLCO1B1",
+            "Drug(s)": "fluvastatin",
+            "Direction of effect": "increased",
+            "Sentence": "Genotype G is associated with increased response to fluvastatin as compared to genotypes CC + CT.", 
+            "ALLELE_PharmGKB": "TT", 
+            "Evidence": "1A"
+        }
+    )	
+    mismatched_rows = compare_sentence_consensus(test_evidence, 'Sentence')
+    assert mismatched_rows['parsed allele'] == "G" and mismatched_rows['ALLELE_PharmGKB'] == "TT"
 
+def test_mismatched_directions():
+    test_evidence = pd.DataFrame(
+        {
+            "dbSNP_ID": "rs4149056",
+            "Gene": "SLCO1B1",
+            "Drug(s)": "fluvastatin",
+            "Direction of effect": "increased",
+            "Sentence": "Genotype TT is associated with decreased response to fluvastatin as compared to genotypes CC + CT.", 
+            "ALLELE_PharmGKB": "TT", 
+            "Evidence": "1A"
+        }
+    )	
+    mismatched_rows = compare_sentence_consensus(test_evidence, 'Sentence')
+    assert mismatched_rows['parsed direction'] == "decreased" and mismatched_rows['Direction of effect'] == "increased"
 
 
 

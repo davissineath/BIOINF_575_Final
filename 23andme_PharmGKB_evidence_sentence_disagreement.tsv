@@ -1,0 +1,5 @@
+dbSNP_ID	Gene	Drug(s)	Direction of effect	Sentence	ALLELE_PharmGKB	Evidence	parsed allele	parsed direction
+rs121909005	CFTR	ivacaftor		Allele G is associated with response to ivacaftor in people with Cystic Fibrosis.	G	1A	G	
+rs78655421	CFTR	ivacaftor		Allele A is associated with response to ivacaftor in people with Cystic Fibrosis.	A	1A	A	
+rs78655421	CFTR	ivacaftor		Genotypes AA + AG is associated with response to ivacaftor in people with Cystic Fibrosis.	AA + AG	1A	AA + AG	
+rs78655421	CFTR	ivacaftor		Genotypes AA + AG is associated with response to ivacaftor in people with Cystic Fibrosis.	AA + AG	1A	AA + AG	

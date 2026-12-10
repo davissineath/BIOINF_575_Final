@@ -1,11 +1,13 @@
 import re
 import csv
+import os
 import matplotlib
 import matplotlib.pyplot as plt
 import pandas as pd
 import task_helper as th
 import feature_helper as fh
 import variable_helper as vh
+from Team7_Project1 import compare_sentence_consensus
 
 TEST_MAPPED_FILE = pd.DataFrame({"dbSNP_ID" : ["rstest_variantA", "rstest_variantB", "rstest_variantC"],
                                  "Gene" : ["test_geneA", "test_geneB","test_geneC"],
@@ -141,3 +143,43 @@ def test_make_assoc_table_counts_ties():
     test_efficacy_dict = {"geneA":50.0, "geneB":100.0, "geneC":60.0, "geneD":10.0}
     test_assoc_table,prop = th.make_assoc_table(test_decrease_dict,test_toxicity_dict,test_efficacy_dict)
     assert "Tied" in test_assoc_table["association"].values
+
+
+def test_mismatched_alleles():
+    test_evidence = pd.DataFrame(
+        {
+            "dbSNP_ID": "rs4149056",
+            "Gene": "SLCO1B1",
+            "Drug(s)": "fluvastatin",
+            "Direction of effect": "increased",
+            "Sentence": "Genotype G is associated with increased response to fluvastatin as compared to genotypes CC + CT.", 
+            "ALLELE_PharmGKB": "TT", 
+            "Evidence": "1A"
+        }, 
+        index=["dbSNP_ID"]
+    )	
+    mismatched_rows = compare_sentence_consensus(test_evidence, 'Sentence')
+
+    assert len(mismatched_rows) == 1
+    assert mismatched_rows["parsed allele"].iloc[0] == "G"
+    assert mismatched_rows["ALLELE_PharmGKB"].iloc[0] == "TT"
+
+def test_mismatched_directions():
+    test_evidence = pd.DataFrame(
+        {
+            "dbSNP_ID": "rs4149056",
+            "Gene": "SLCO1B1",
+            "Drug(s)": "fluvastatin",
+            "Direction of effect": "increased",
+            "Sentence": "Genotype TT is associated with decreased response to fluvastatin as compared to genotypes CC + CT.", 
+            "ALLELE_PharmGKB": "TT", 
+            "Evidence": "1A"
+        },
+        index=["dbSNP_ID"]
+    )	
+    mismatched_rows = compare_sentence_consensus(test_evidence, 'Sentence')
+
+    assert len(mismatched_rows) == 1
+    assert mismatched_rows["parsed direction"].iloc[0] == "decreased"
+    assert mismatched_rows["Direction of effect"].iloc[0] == "increased"
+

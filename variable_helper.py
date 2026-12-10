@@ -1,3 +1,5 @@
+import re 
+
 PGX_TO_TASK_NAMES = {
     "Variant/Haplotypes": "dbSNP_ID",
     "Gene": "GENE_SYMBOL",
