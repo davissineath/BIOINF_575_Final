@@ -896,10 +896,14 @@ def test_mismatched_alleles():
             "Sentence": "Genotype G is associated with increased response to fluvastatin as compared to genotypes CC + CT.", 
             "ALLELE_PharmGKB": "TT", 
             "Evidence": "1A"
-        }
+        }, 
+        index=["dbSNP_ID"]
     )	
     mismatched_rows = compare_sentence_consensus(test_evidence, 'Sentence')
-    assert mismatched_rows['parsed allele'] == "G" and mismatched_rows['ALLELE_PharmGKB'] == "TT"
+
+    assert len(mismatched_rows) == 1
+    assert mismatched_rows["parsed allele"].iloc[0] == "G"
+    assert mismatched_rows["ALLELE_PharmGKB"].iloc[0] == "TT"
 
 def test_mismatched_directions():
     test_evidence = pd.DataFrame(
@@ -911,10 +915,14 @@ def test_mismatched_directions():
             "Sentence": "Genotype TT is associated with decreased response to fluvastatin as compared to genotypes CC + CT.", 
             "ALLELE_PharmGKB": "TT", 
             "Evidence": "1A"
-        }
+        }, 
+        index=["dbSNP_ID"]
     )	
     mismatched_rows = compare_sentence_consensus(test_evidence, 'Sentence')
-    assert mismatched_rows['parsed direction'] == "decreased" and mismatched_rows['Direction of effect'] == "increased"
+
+    assert len(mismatched_rows) == 1
+    assert mismatched_rows["parsed direction"].iloc[0] == "decreased"
+    assert mismatched_rows["Direction of effect"].iloc[0] == "increased"
 
 
 
