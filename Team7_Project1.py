@@ -118,6 +118,8 @@ def read_chip(path, columns, col_rename_dict=None):
     Gets the DataFrame from a tsv file (path)
     with column names from columns. Use 
     col_rename_dict if renaming a column(s). 
+
+    Author: Davis Sineath
     """
     try: 
         df = pd.read_csv(
@@ -139,6 +141,8 @@ def read_pharmgkb(path, col_rename_dict=None):
     
     Gets the DataFrame from a tsv file (path). 
     Use col_rename_dict if renaming a column(s).
+
+    Author: Davis Sineath
     """
     try:
         df = pd.read_csv(
@@ -159,6 +163,8 @@ def split_column(df, col):
     For DataFrames that have a column that contain more than 1
     variant, split each variant (using ',' as the key) into 
     individual rows
+
+    Author: Davis Sineath
     """
     if col not in df.columns: 
         raise KeyError("Column not in df.columns")
@@ -176,6 +182,8 @@ def merge_chip_pharmgkb(
     """
     Merge two tables on left_on and right_on. It will keep the 
     columns in the cols_to_keep list.
+
+    Author: Davis Sineath
     """
     if left_on not in chip.columns: 
         raise KeyError("left_on not in chip")
@@ -291,20 +299,6 @@ def carrier_status(input_statusA, input_statusB):
         raise ValueError("Incorrect data type. Make sure your genotypes are lists.")
     if type(input_statusB) is not list:
         raise ValueError("Incorrect data type. Make sure your genotypes are lists.")
-    
-    # accepted_values = "ACGT +"
-    # rev_stat_B = input_statusB[::-1] #reversing status A
-
-    # if str(input_statusB) in str(input_statusA):
-    #     return "yes"
-    # if str(rev_stat_B) in str(input_statusA):
-    #     return "yes"
-    # if str(input_statusB) == "--":
-    #     return "no call"
-    # if str(input_statusB) not in accepted_values:
-    #     return "unknown"
-    # else:
-    #     return "no"
 
     input_statusA = [allele.upper() for allele in input_statusA]
     input_statusB = [allele.upper() for allele in input_statusB]
@@ -666,11 +660,13 @@ def parse_sentence(sentence):
     if type(sentence) is not str:
         raise ValueError("Sentence must be a string.")
 
+    # First try to find "genotype" then the allele string
     allele_match = re.search(
         r"\bgenotypes?\s+([ACGT]+(?:\s*\+\s*[ACGT]+)*)\b",
         sentence[:25], # Hacky but assumes the allele of interest is mentioned first
         re.IGNORECASE
     )
+    # if "genotype" did not yield results, try "allele"
     if allele_match is None:
         allele_match = re.search(
                 r"\ballele?\s+([ACGT]+(?:\s*\+\s*[ACGT]+)*)\b",
