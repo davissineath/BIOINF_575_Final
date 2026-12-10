@@ -1,5 +1,6 @@
 from task_helper import split_column
 import variable_helper as vh
+import pandas as pd
 
 ###LJ Feature:
 ###LJ Feature:
@@ -16,13 +17,13 @@ def get_clinvar_effect(mapped_file, clinvar_file_path):
         clinvar_file = pd.read_csv(
             clinvar_file_path,
             sep="\t",
-            names=CLINVAR_COLNAMES,
+            names=vh.CLINVAR_COLNAMES,
             header=None
         )
     except FileNotFoundError:
         raise FileNotFoundError("Clinical variant file does not exist.")
 
-    if len(clinvar_file.columns) != len(CLINVAR_COLNAMES):
+    if len(clinvar_file.columns) != len(vh.CLINVAR_COLNAMES):
         raise ValueError("Clinical variant file has the wrong number of columns.")
     
     clinvar_file_kept = clinvar_file[["Variant","Type"]]
