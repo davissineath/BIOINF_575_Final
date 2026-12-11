@@ -4,27 +4,52 @@ import matplotlib
 import matplotlib.pyplot as plt
 import pandas as pd
 import variable_helper as vh
-############Load data
 
-def read_chip(path): 
-    """Return a DataFrame from a chip file"""
-    df = pd.read_csv(
-            path, 
-            sep='\t', 
-            names = ['CHR', 'POS', 'dbSNP_ID', 'ALLELE'],
-            header=None
-            )
-    df = df.rename(columns={'ALLELE': 'ALLELE_23andme'})
+
+def read_chip(path, columns, col_rename_dict=None): 
+    """ Return a DataFrame from a chip file
+    
+    Gets the DataFrame from a tsv file (path)
+    with column names from columns. Use 
+    col_rename_dict if renaming a column(s). 
+
+    Author: Davis Sineath
+    """
+    try: 
+        df = pd.read_csv(
+                path, 
+                sep='\t', 
+                names = columns,
+                header=None
+                )
+    except FileNotFoundError:
+        raise FileNotFoundError("File does not exist.")
+
+    if col_rename_dict: 
+        df = df.rename(columns=col_rename_dict)
+
     return df
 
-def read_pharmgkb(path): 
-    """Return a DataFrame from the Annotation File"""
-    df = pd.read_csv(
-            path, 
-            sep ='\t',
-            quoting=csv.QUOTE_NONE
-            )
-    df = df.rename(columns={'Alleles': 'ALLELE_PharmGKB'})
+def read_pharmgkb(path, col_rename_dict=None): 
+    """Return a DataFrame from the Annotation File
+    
+    Gets the DataFrame from a tsv file (path). 
+    Use col_rename_dict if renaming a column(s).
+
+    Author: Davis Sineath
+    """
+    try:
+        df = pd.read_csv(
+                path, 
+                sep ='\t',
+                quoting=csv.QUOTE_NONE
+                )
+    except FileNotFoundError:
+        raise FileNotFoundError("File does not exist.")
+    
+    if col_rename_dict: 
+            df = df.rename(columns=col_rename_dict)
+
     return df
 
 def split_column(df, col):
@@ -32,41 +57,47 @@ def split_column(df, col):
     For DataFrames that have a column that contain more than 1
     variant, split each variant (using ',' as the key) into 
     individual rows
-    """
-    df[col] = df[col].str.split(',')
-    df = df.explode(col)
-    return df
 
-def merge_chip_pharmgkb(chip, pgx): 
+    Author: Davis Sineath
     """
-    Merge the Chip Table with the Annotation table on the
-    dsSNP_ID/Variant. It will keep the following columns: 
-    dbSNP_ID, GENE_SYMBOL, DRUG_NAME, PMID, PHENOTYPE_CATEGORY, 
-    SIGNIFICANCE, ASSOCIATED, DIRECTION, NOTES, SENTENCE, 
-    ALLELE_PharmGKB, and ALLELE_23andme.
+
+    if col not in df.columns: 
+        raise KeyError("Column not in df.columns")
+
+    df_copy = df.copy()
+    df_copy[col] = df_copy[col].str.split(',')
+    df_copy = df_copy.explode(col)
+    return df_copy
+
+def merge_chip_pharmgkb(
+        chip, 
+        pgx, 
+        left_on, 
+        right_on, 
+        cols_to_keep): 
     """
+    Merge two tables on left_on and right_on. It will keep the 
+    columns in the cols_to_keep list.
+
+    Author: Davis Sineath
+    """
+    if left_on not in chip.columns: 
+        raise KeyError("left_on not in chip")
+    if right_on not in pgx.columns: 
+        raise KeyError("right_on not in columns")
+    
     merged_df = pd.merge(
                 chip, 
                 pgx, 
-                left_on="dbSNP_ID", 
-                right_on="Variant/Haplotypes", 
+                left_on=left_on, 
+                right_on=right_on, 
                 how="inner"
                 )
 
-    cols_to_keep = [
-        'dbSNP_ID', 
-        'Gene',
-        'Drug(s)', 
-        'PMID', 
-        'Phenotype Category', 
-        'Significance', 
-        'Is/Is Not associated', 
-        'Direction of effect', 
-        'Notes', 
-        'Sentence', 
-        'ALLELE_PharmGKB', 
-        'ALLELE_23andme'
-    ]
+    try: 
+        merged_df = merged_df.loc[:, cols_to_keep]
+    except KeyError: 
+        raise KeyError("A value in cols_to_keep was not found")
     
     return merged_df.loc[:, cols_to_keep]
 
@@ -81,12 +112,14 @@ def _find_column(table, *names):
             return name
     raise KeyError(f"none of the columns {names} is in the table")
 
+
 def _clean_text(series):
     """Lower case, no surrounding spaces, missing values as ''.
 
     Author: Sally Alma'ani
     """
     return series.fillna("").astype(str).str.strip().str.lower()
+
 
 def filter_associations(table, category="efficacy"):
     """Keep the significant, positive associations of one phenotype category.
@@ -111,6 +144,7 @@ def filter_associations(table, category="efficacy"):
         & phenotype.str.contains(category.strip().lower(), regex=False)
     )
     return table.loc[keep].copy()
+
 
 def _one_variant_per_row(table, column):
     """One row per variant, without surrounding spaces.
@@ -343,11 +377,13 @@ def parse_alleles(input_string):
 
     Ghost suggestions enabled in VSCode.
     """
-    accepted_values = "AGCT +"
-    if input_string not in accepted_values:
-        print(ValueError("Non-nucleotide value in allele."))
-    split_string = input_string.upper().strip().replace(" ","")
+    if type(input_string) is not str:
+        raise ValueError("Allele input must be a string.")
+    
+    split_string = input_string.upper().strip().replace(" ","") 
     split_string = split_string.split("+")
+    if "+" in split_string:
+                raise ValueError("Split failed. Check input.")
     return split_string
 
 #PLOT
@@ -385,4 +421,3 @@ def plot_coverage(coverage, path, top_n=15):
     fig.savefig(path, dpi=150)
     plt.close(fig)
     return fig
-

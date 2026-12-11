@@ -3,6 +3,8 @@ import variable_helper as vh
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import re
+import csv
 
 ###LJ Feature:
 ###LJ Feature:
@@ -297,3 +299,68 @@ def plot_simulation(counts, path, title="Level-1A alleles per simulated person")
     return fig
 
 
+# Davis' Features
+def parse_sentence(sentence):
+    """
+    Extract associated alleles and the direction of response
+    from an annotation sentence
+    
+    Regular expression searches formated using Codex.
+
+    Author: Davis Sineath 
+    """
+    if type(sentence) is not str:
+        raise ValueError("Sentence must be a string.")
+
+    # First try to find "genotype" then the allele string
+    allele_match = re.search(
+        r"\bgenotypes?\s+([ACGT]+(?:\s*\+\s*[ACGT]+)*)\b",
+        sentence[:25], # Hacky but assumes the allele of interest is mentioned first
+        re.IGNORECASE
+    )
+    # if "genotype" did not yield results, try "allele"
+    if allele_match is None:
+        allele_match = re.search(
+                r"\ballele?\s+([ACGT]+(?:\s*\+\s*[ACGT]+)*)\b",
+                sentence[:25],
+                re.IGNORECASE
+            )
+
+    direction_match = re.search(
+        r"\b(increased|decreased)\b",
+        sentence,
+        re.IGNORECASE
+    )
+
+    alleles = allele_match.group(1) if allele_match else None
+    direction = direction_match.group(1).lower() if direction_match else None
+
+    return alleles, direction 
+
+def compare_sentence_consensus(evidence, sentence_col, allele_col='ALLELE_PharmGKB'):
+    """
+    For every entry in the evidence report, we check if the sentence mentions an 
+    allele increasing or decreasing. If the direction does not match the consensus 
+    we output the evidence row with what the parser found for genotype and direction.
+
+    Returns: 
+
+    All columns of evidence table plus parsed allele and parsed genotype for directions
+    that disagree. 
+
+    Author: Davis Sineath
+    """
+    sentence_parsed = evidence.copy()
+    sentence_parsed[['parsed allele', 'parsed direction']] = (
+        evidence[sentence_col].apply(parse_sentence).apply(pd.Series))
+
+    allele_no_match = (
+            sentence_parsed[allele_col] != sentence_parsed['parsed allele']
+    )
+
+    direction_mismatch = (
+        sentence_parsed['Direction of effect'] != sentence_parsed['parsed direction']
+    )
+
+    mismatched_rows = sentence_parsed.loc[allele_no_match|direction_mismatch]
+    return mismatched_rows
