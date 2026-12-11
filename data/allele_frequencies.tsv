@@ -1,0 +1,10 @@
+dbSNP_ID	GENE_SYMBOL	REF	ALT	ALT_FREQUENCY	ACTIONABLE	SOURCE
+rs9923231	VKORC1	C	T	0.381	yes	dbSNP ALFA global
+rs2108622	CYP4F2	C	T	0.283	yes	dbSNP ALFA global
+rs4149056	SLCO1B1	T	C	0.148	yes	dbSNP ALFA global
+rs2231142	ABCG2	G	T	0.104	yes	PMC7170817, European
+rs3918290	DPYD	C	T	0.0042	yes	dbSNP ALFA global
+rs78655421	CFTR	G	A	0.00214	yes	gnomAD (genebe.net)
+rs121909005	CFTR	T	G	0.00001	yes	gnomAD (ClinVar Miner)
+rs1801159	DPYD	T	C	0.198	no	dbSNP ALFA global; CPIC: no clinically relevant effect
+rs1801265	DPYD	A	G	0.226	no	gnomAD (genebe.net); CPIC: no clinically relevant effect

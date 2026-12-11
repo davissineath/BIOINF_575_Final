@@ -69,6 +69,7 @@ import re
 import os
 import csv
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 # raw PharmGKB name -> task name
@@ -209,7 +210,10 @@ def merge_chip_pharmgkb(
 
 
 def _find_column(table, *names):
-    """Return the first of `names` that is a column of `table`."""
+    """Return the first of `names` that is a column of `table`.
+
+    Author: Sally Alma'ani
+    """
     for name in names:
         if name in table.columns:
             return name
@@ -217,7 +221,10 @@ def _find_column(table, *names):
 
 
 def _clean_text(series):
-    """Lower case, no surrounding spaces, missing values as ''."""
+    """Lower case, no surrounding spaces, missing values as ''.
+
+    Author: Sally Alma'ani
+    """
     return series.fillna("").astype(str).str.strip().str.lower()
 
 
@@ -232,6 +239,7 @@ def filter_associations(table, category="efficacy"):
 
     Works on the raw PharmGKB table (task 3) and on the merged table (task 2).
     Returns a new table; the input is not changed.
+    Author: Sally Alma'ani
     """
     significance = _clean_text(table[_find_column(table, "SIGNIFICANCE", "Significance")])
     associated = _clean_text(table[_find_column(table, "ASSOCIATED", "Is/Is Not associated")])
@@ -250,6 +258,7 @@ def _one_variant_per_row(table, column):
 
     Handles both a text column ("rs1, rs2") and a column that split_column
     already turned into lists.
+    Author: Sally Alma'ani
     """
     out = table.copy()
     values = out[column]
@@ -408,6 +417,7 @@ def coverage_per_gene(pgx_efficacy, chip):
 
     Returns GENE_SYMBOL, RSIDS_PHARMGKB, RSIDS_ON_CHIP, FRACTION_ON_CHIP,
     largest RSIDS_PHARMGKB first (ties: more on the chip first, then by name).
+    Author: Sally Alma'ani
     """
     variant_col = _find_column(pgx_efficacy, "Variant/Haplotypes", "dbSNP_ID")
     gene_col = _find_column(pgx_efficacy, "Gene", "GENE_SYMBOL")
@@ -453,6 +463,7 @@ def person_report(evidence, genotypes, parse_alleles, carrier_status):
                     "no call" / "unknown".
 
     A rsID missing from the person's file gets GENOTYPE "--" (no call).
+    Author: Sally Alma'ani
     """
     report = evidence.copy()
     report["Genotype"] = [
@@ -488,6 +499,7 @@ def plot_coverage(coverage, path, top_n=15):
 
     Horizontal bars so the gene names stay readable; the gene with the most
     rsIDs is at the top. Saves the figure to `path` and returns it.
+    Author: Sally Alma'ani
     """
     top = coverage.sort_values("RSIDS_PHARMGKB", ascending=False).head(top_n)
     top = top.iloc[::-1]  # barh draws from the bottom up
@@ -716,6 +728,166 @@ def compare_sentence_consensus(evidence, sentence_col, allele_col='ALLELE_PharmG
     return mismatched_rows
 
 
+#FEATURE - Sally Alma'ani
+# Question: how many people carry at least one allele whose drug-response association has
+# level 1A evidence (the strongest PharmGKB level, the one clinical guidelines act on)?
+#
+# Motivation: pharmacogenomic testing changes prescribing only if actionable alleles are
+# common. Task 5 looked at one person, but here we ask how often a random person would have a
+# level-1A result. If most people carry at least one, testing before prescribing would
+# matter for most patients. Researchers can use the estimate to argue for
+# pre-emptive panel testing, and the per-variant frequencies show which genes a panel
+# must cover.
+#
+# Data: data/allele_frequencies.tsv (9 rows, tab-separated, read with pandas.read_csv).
+# One row per level-1A rsID found in the person's report (task 4/5), with columns
+# dbSNP_ID, GENE_SYMBOL, REF, ALT, ALT_FREQUENCY (the global frequency of the effect
+# allele), ACTIONABLE (yes / no) and SOURCE. Frequencies come from dbSNP ALFA
+# (https://www.ncbi.nlm.nih.gov/snp/docs/gsr/alfa/) and gnomAD
+# (https://gnomad.broadinstitute.org/), one from PMC7170817 (rs2231142, European).
+# rs1801159 and rs1801265 (DPYD) are marked ACTIONABLE = no: CPIC states they have no
+# clinically relevant effect, so they are left out of the main estimate.
+#
+# Hand-worked example (it is the first test): one rsID with ALT frequency p = 0.5.
+# Under Hardy-Weinberg a person is not a carrier with probability (1 - p)^2 = 0.25,
+# so the expected carrier fraction is 1 - 0.25 = 0.75. With two rsIDs of p = 0.5 each,
+# 1 - 0.25 * 0.25 = 0.9375.
+
+ALLELE_FREQUENCY_FILE = "data/allele_frequencies.tsv"
+
+
+def read_allele_frequencies(path, frequency_col="ALT_FREQUENCY", actionable_only=True):
+    """Read the allele frequency table of the level-1A rsIDs.
+
+    In:  path            the .tsv file (see Data above)
+         frequency_col   the column with the effect-allele frequency
+         actionable_only keep only the rows with ACTIONABLE == "yes"
+    Out: a DataFrame, one row per rsID (dbSNP_ID, GENE_SYMBOL, REF, ALT, ALT_FREQUENCY, ...)
+    Steps:
+      1. read the file with pandas
+      2. raise ValueError if a frequency is missing or outside 0-1
+      3. keep the actionable rows 
+    Author: Sally Alma'ani
+    """
+    table = pd.read_csv(path, sep="\t")
+    bad = ~table[frequency_col].between(0, 1)
+    if bad.any():
+        raise ValueError(f"frequencies outside 0-1: {list(table.loc[bad, 'dbSNP_ID'])}")
+    if actionable_only and "ACTIONABLE" in table.columns:
+        table = table[table["ACTIONABLE"] == "yes"]
+    return table.reset_index(drop=True)
+
+
+def simulate_genotypes(frequencies, n_people=1000, seed=575):
+    """Simulate the genotypes of n_people at each rsID (Hardy-Weinberg).
+
+    In:  frequencies  the table of read_allele_frequencies (dbSNP_ID, REF, ALT, ALT_FREQUENCY)
+         n_people     the number of simulated people
+         seed         the seed of the random generator (same seed -> same result)
+    Out: a DataFrame, one row per person, one column per rsID, genotype strings ("CC", "CT", "TT")
+    Steps:
+      1. for each rsID, draw the number of ALT copies of every person: binomial(2, p)
+      2. turn 0 / 1 / 2 copies into "REF REF", "REF ALT", "ALT ALT"
+    Author: Sally Alma'ani
+    """
+    rng = np.random.default_rng(seed)
+    genotypes = {}
+    for rsid, ref, alt, p in zip(frequencies["dbSNP_ID"], frequencies["REF"],
+                                 frequencies["ALT"], frequencies["ALT_FREQUENCY"]):
+        alt_copies = rng.binomial(2, p, size=n_people)
+        genotypes[rsid] = [ref * (2 - copies) + alt * copies for copies in alt_copies]
+    return pd.DataFrame(genotypes)
+
+
+def carriers_1a(simulated, frequencies, carrier_function):
+    """Is each simulated person a carrier of at least one level-1A ALT allele?
+
+    In:  simulated         the table of simulate_genotypes
+         frequencies       the table of read_allele_frequencies
+         carrier_function  the task 5 carrier_status: carrier_function(list(genotype), [alt])
+    Out: a Series of True / False, one per person
+    Steps:
+      1. for each rsID, apply carrier_function to every person's genotype
+      2. a person is a carrier if any rsID gives "yes"
+    Author: Sally Alma'ani
+    """
+    carries = pd.DataFrame({
+        rsid: simulated[rsid].map(lambda genotype, a=alt: carrier_function(list(genotype), [a]) == "yes")
+        for rsid, alt in zip(frequencies["dbSNP_ID"], frequencies["ALT"])
+    })
+    return carries.any(axis=1)
+
+
+def count_alt_alleles(simulated, frequencies):
+    """Number of level-1A ALT copies per person, summed over the rsIDs.
+
+    In:  the tables of simulate_genotypes and read_allele_frequencies
+    Out: a Series of integers, one per person (the input of plot_simulation)
+    Author: Sally Alma'ani
+    """
+    return sum(simulated[rsid].str.count(alt)
+               for rsid, alt in zip(frequencies["dbSNP_ID"], frequencies["ALT"]))
+
+
+def estimate_carrier_fraction(frequencies, carrier_function, n_people=1000,
+                              n_repeats=200, seed=575):
+    """The fraction of carriers: its mean and 95 % interval over repeated simulations.
+
+    In:  frequencies, carrier_function  as in carriers_1a
+         n_people   people per simulation;  n_repeats  number of simulations
+    Out: a dictionary {"mean", "low", "high", "expected"} - "expected" is the exact
+         Hardy-Weinberg value 1 - product of (1 - p)^2, to check the simulation against
+    Steps:
+      1. repeat n_repeats times: simulate n_people, take the fraction of carriers
+      2. mean and 2.5 / 97.5 percentiles of the fractions
+      3. the expected value from the formula
+    Author: Sally Alma'ani
+    """
+    fractions = [
+        carriers_1a(simulate_genotypes(frequencies, n_people, seed + i),
+                    frequencies, carrier_function).mean()
+        for i in range(n_repeats)
+    ]
+    expected = 1 - np.prod((1 - frequencies["ALT_FREQUENCY"]) ** 2)
+    return {"mean": float(np.mean(fractions)),
+            "low": float(np.percentile(fractions, 2.5)),
+            "high": float(np.percentile(fractions, 97.5)),
+            "expected": float(expected)}
+
+
+def plot_simulation(counts, path, title="Level-1A alleles per simulated person"):
+    """Histogram of the number of level-1A ALT alleles per person; saves it to path.
+
+    In:  counts  the Series of count_alt_alleles;  path  the .png file;  title  the title
+    Out: the figure (also saved to path)
+    Author: Sally Alma'ani
+    """
+    fig, ax = plt.subplots(figsize=(6, 3.6))
+    bins = np.arange(counts.max() + 2) - 0.5
+    ax.hist(counts, bins=bins, color="#2a78d6", edgecolor="white")
+    ax.set_xlabel("level-1A variant alleles per person")
+    ax.set_ylabel(f"people (of {len(counts):,})")
+    ax.set_title(title)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return fig
+
+
+def run_SA_feature(in_dir, out_dir):
+    """Run Sally's feature: estimate, print and save the carrier fraction and the histogram.
+    Author: Sally Alma'ani
+    """
+    frequencies = read_allele_frequencies(in_dir + ALLELE_FREQUENCY_FILE)
+    result = estimate_carrier_fraction(frequencies, carrier_status)
+    print("level-1A carriers:", {key: round(value, 3) for key, value in result.items()})
+    pd.DataFrame([result]).to_csv(out_dir + "level1A_carrier_fraction.tsv", sep="\t", index=False)
+    counts = count_alt_alleles(simulate_genotypes(frequencies), frequencies)
+    plot_simulation(counts, out_dir + "level1A_alleles_per_person.png")
+    print("ran")
+
+
 #main()
 def main(in_dir, out_dir):
     #task 1: on the chip
@@ -770,6 +942,7 @@ def run_LJ_feature(in_dir, out_dir):
 if __name__ == "__main__":
     main("./","")
     run_LJ_feature("./","")
+    run_SA_feature("./","")
     
 
 
