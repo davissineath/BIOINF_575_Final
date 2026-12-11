@@ -56,7 +56,10 @@ lenient and arbitrarily chosen, so it's possible that those toxicity reports are
 combination results in increased efficacy of the drug, and therefore toxicity. 
 Reflection (1-2 sentences each):
 1. The hardest problem in your code, and how you solved it: Writing the unit tests was the most challenging part of the code for me. This is because I had
-to hand-write a number of dataframes to test functions that merge and order dataframes, so small mistakes in 
+to hand-write a number of dataframes to test functions that merge and order dataframes, so small mistakes in column formatting or contents resulted in test failures.
+Also, while writing tests, I found a bug in strongest_evidence that was only apparent when running the command on the same input twice. This made troubleshooting
+difficult, as the code never failed while running main, and rarely failed on single tests I tried. It turns out that I was modifying the input
+data directly in an early version of strongest_evidence, which caused this bug. I solved this by copying the input to a new variable.
 2. What you learned: I learned a number of helpful commands/properties, especially for error handling, which I find challenging. Many of my functions involve
 merging dataframes, and a helpful error to be able to raise is an unsuccessful merge error, which should arise if the output of a merge function is empty. 
 This is complicated and clunky to write without the use of the .empty property, which report whether the dataframe is empty or not as a boolean, making it simple
