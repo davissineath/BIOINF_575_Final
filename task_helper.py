@@ -72,17 +72,21 @@ def merge_chip_pharmgkb(chip, pgx):
 
 
 def _find_column(table, *names):
-    """Return the first of `names` that is a column of `table`."""
+    """Return the first of `names` that is a column of `table`.
+
+    Author: Sally Alma'ani
+    """
     for name in names:
         if name in table.columns:
             return name
     raise KeyError(f"none of the columns {names} is in the table")
 
-
 def _clean_text(series):
-    """Lower case, no surrounding spaces, missing values as ''."""
-    return series.fillna("").astype(str).str.strip().str.lower()
+    """Lower case, no surrounding spaces, missing values as ''.
 
+    Author: Sally Alma'ani
+    """
+    return series.fillna("").astype(str).str.strip().str.lower()
 
 def filter_associations(table, category="efficacy"):
     """Keep the significant, positive associations of one phenotype category.
@@ -95,6 +99,7 @@ def filter_associations(table, category="efficacy"):
 
     Works on the raw PharmGKB table (task 3) and on the merged table (task 2).
     Returns a new table; the input is not changed.
+    Author: Sally Alma'ani
     """
     significance = _clean_text(table[_find_column(table, "SIGNIFICANCE", "Significance")])
     associated = _clean_text(table[_find_column(table, "ASSOCIATED", "Is/Is Not associated")])
@@ -107,12 +112,12 @@ def filter_associations(table, category="efficacy"):
     )
     return table.loc[keep].copy()
 
-
 def _one_variant_per_row(table, column):
     """One row per variant, without surrounding spaces.
 
     Handles both a text column ("rs1, rs2") and a column that split_column
     already turned into lists.
+    Author: Sally Alma'ani
     """
     out = table.copy()
     values = out[column]
@@ -271,6 +276,7 @@ def coverage_per_gene(pgx_efficacy, chip):
 
     Returns GENE_SYMBOL, RSIDS_PHARMGKB, RSIDS_ON_CHIP, FRACTION_ON_CHIP,
     largest RSIDS_PHARMGKB first (ties: more on the chip first, then by name).
+    Author: Sally Alma'ani
     """
     variant_col = _find_column(pgx_efficacy, "Variant/Haplotypes", "dbSNP_ID")
     gene_col = _find_column(pgx_efficacy, "Gene", "GENE_SYMBOL")
@@ -278,7 +284,7 @@ def coverage_per_gene(pgx_efficacy, chip):
     variants = _one_variant_per_row(pgx_efficacy[[gene_col, variant_col]], variant_col)
     variants[gene_col] = variants[gene_col].fillna("").astype(str).str.strip()
 
-    is_rsid = variants[variant_col].str.match(RSID_PATTERN)
+    is_rsid = variants[variant_col].str.match(vh.RSID_PATTERN)
     has_gene = variants[gene_col] != ""
     pairs = (
         variants.loc[is_rsid & has_gene, [gene_col, variant_col]]
@@ -316,19 +322,18 @@ def person_report(evidence, genotypes, parse_alleles, carrier_status):
                     "no call" / "unknown".
 
     A rsID missing from the person's file gets GENOTYPE "--" (no call).
+    Author: Sally Alma'ani
     """
     report = evidence.copy()
-    report["GENOTYPE"] = [
+    report["Genotype"] = [
         str(genotypes.get(str(rsid).strip(), "--")).strip() or "--"
         for rsid in report["dbSNP_ID"]
     ]
-    report["CARRIER"] = [
-        carrier_status(genotype, parse_alleles(str(allele)))
-        for genotype, allele in zip(report["GENOTYPE"], report["ALLELE_PharmGKB"])
+    report["Carrier"] = [
+        carrier_status(list(genotype), parse_alleles(str(allele)))
+        for genotype, allele in zip(report["Genotype"], report["ALLELE_PharmGKB"])
     ]
-    #columns = ["dbSNP_ID", "GENE_SYMBOL", "DRUG_NAME", "LEVEL", "DIRECTION",
-    #           "ALLELE_PharmGKB", "GENOTYPE", "CARRIER"]
-    columns = ["dbSNP_ID","Gene","Drug(s)","Evidence","Direction of effect"]
+    columns = ["dbSNP_ID","Gene", "Genotype","Drug(s)","Evidence","Direction of effect", "Carrier"]
     return report[columns]
 
 def parse_alleles(input_string):
@@ -351,6 +356,7 @@ def plot_coverage(coverage, path, top_n=15):
 
     Horizontal bars so the gene names stay readable; the gene with the most
     rsIDs is at the top. Saves the figure to `path` and returns it.
+    Author: Sally Alma'ani
     """
     top = coverage.sort_values("RSIDS_PHARMGKB", ascending=False).head(top_n)
     top = top.iloc[::-1]  # barh draws from the bottom up
@@ -379,3 +385,4 @@ def plot_coverage(coverage, path, top_n=15):
     fig.savefig(path, dpi=150)
     plt.close(fig)
     return fig
+

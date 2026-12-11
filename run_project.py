@@ -62,7 +62,26 @@ def run_LJ_feature(in_dir, out_dir):
     type_effect_table.to_csv(out_dir+"/Decreased_genes_assoc_toxicity.csv",sep='\t', index=False)
 
 
+def run_SA_feature(in_dir, out_dir):
+    """Run Sally's feature: estimate, print and save the carrier fraction and the histogram.
+
+    Steps:
+      1. read the frequencies
+      2. estimate the carrier fraction (200 x 1,000 people) and print it
+      3. save the result to level1A_carrier_fraction.tsv
+      4. simulate once more, count the alleles per person, save the histogram
+    Author: Sally Alma'ani
+    """
+    frequencies = fh.read_allele_frequencies(in_dir + vh.ALLELE_FREQUENCY_FILE)
+    result = fh.estimate_carrier_fraction(frequencies, th.carrier_status)
+    print("level-1A carriers:", {key: round(value, 3) for key, value in result.items()})
+    pd.DataFrame([result]).to_csv(out_dir + "level1A_carrier_fraction.tsv", sep="\t", index=False)
+    counts = fh.count_alt_alleles(fh.simulate_genotypes(frequencies), frequencies)
+    fh.plot_simulation(counts, out_dir + "level1A_alleles_per_person.png")
+    print("ran")
+
 
 if __name__ == "__main__":
     main()
     run_LJ_feature()
+    run_SA_feature("data/", "")

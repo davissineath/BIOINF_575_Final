@@ -24,3 +24,4 @@ CHIP_COLNAMES = []
 PGX_COLNAMES = []
 CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
 GENOTYPE_COLNAMES = ["rsid","chromosome","position","genotype"]
+ALLELE_FREQUENCY_FILE = "allele_frequencies.tsv"   # Sally's feature: level-1A allele frequencies

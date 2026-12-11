@@ -1,6 +1,8 @@
 from task_helper import split_column
 import variable_helper as vh
 import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
 
 ###LJ Feature:
 ###LJ Feature:
@@ -133,3 +135,165 @@ def make_assoc_table(pct_decreased_effect_dict, pct_toxicity_dict, pct_efficacy_
     #report what proportion of decreased-effect genes are assoc w efficacy, toxicity, tied
     proportions_each_type = type_effect_table["association"].value_counts(normalize=True)
     return type_effect_table, proportions_each_type
+
+
+#FEATURE - Sally Alma'ani
+# Question: how many people carry at least one allele whose drug-response association has
+# level 1A evidence (the strongest PharmGKB level, the one clinical guidelines act on)?
+#
+# Motivation: pharmacogenomic testing changes prescribing only if actionable alleles are
+# common. Task 5 looked at one person, but here we ask how often a random person would have a
+# level-1A result. If most people carry at least one, testing before prescribing would
+# matter for most patients. Researchers can use the estimate to argue for
+# pre-emptive panel testing, and the per-variant frequencies show which genes a panel
+# must cover.
+#
+# Data: data/allele_frequencies.tsv (9 rows, tab-separated, read with pandas.read_csv).
+# One row per level-1A rsID found in the person's report (task 4/5), with columns
+# dbSNP_ID, GENE_SYMBOL, REF, ALT, ALT_FREQUENCY (the global frequency of the effect
+# allele), ACTIONABLE (yes / no) and SOURCE. Frequencies come from dbSNP ALFA
+# (https://www.ncbi.nlm.nih.gov/snp/docs/gsr/alfa/) and gnomAD
+# (https://gnomad.broadinstitute.org/), one from PMC7170817 (rs2231142, European).
+# rs1801159 and rs1801265 (DPYD) are marked ACTIONABLE = no: CPIC states they have no
+# clinically relevant effect, so they are left out of the main estimate.
+#
+# Hand-worked example (it is the first test): one rsID with ALT frequency p = 0.5.
+# Under Hardy-Weinberg a person is not a carrier with probability (1 - p)^2 = 0.25,
+# so the expected carrier fraction is 1 - 0.25 = 0.75. With two rsIDs of p = 0.5 each,
+# 1 - 0.25 * 0.25 = 0.9375.
+#
+# Pseudocode of the feature:
+#   1. read the allele frequency of each level-1A rsID (skip the non-actionable ones)
+#   2. repeat 200 times:
+#        a. simulate 1,000 people: for each rsID, draw 0, 1 or 2 ALT copies (binomial(2, p))
+#        b. for each person and rsID, ask carrier_status if the genotype carries the ALT allele
+#        c. a person is a carrier if any rsID says "yes"; record the fraction of carriers
+#   3. report the mean and the 95 % interval of the 200 fractions
+#   4. compare with the exact value 1 - product of (1 - p)^2 over the rsIDs
+#   5. plot how many level-1A alleles each simulated person carries
+
+def read_allele_frequencies(path, frequency_col="ALT_FREQUENCY", actionable_only=True):
+    """Read the allele frequency table of the level-1A rsIDs.
+
+    In:  path            the .tsv file (see Data above)
+         frequency_col   the column with the effect-allele frequency
+         actionable_only keep only the rows with ACTIONABLE == "yes"
+    Out: a DataFrame, one row per rsID (dbSNP_ID, GENE_SYMBOL, REF, ALT, ALT_FREQUENCY, ...)
+    Steps:
+      1. read the file with pandas
+      2. raise ValueError if a frequency is missing or outside 0-1
+      3. keep the actionable rows 
+    Author: Sally Alma'ani
+    """
+    table = pd.read_csv(path, sep="\t")
+    bad = ~table[frequency_col].between(0, 1)
+    if bad.any():
+        raise ValueError(f"frequencies outside 0-1: {list(table.loc[bad, 'dbSNP_ID'])}")
+    if actionable_only and "ACTIONABLE" in table.columns:
+        table = table[table["ACTIONABLE"] == "yes"]
+    return table.reset_index(drop=True)
+
+
+def simulate_genotypes(frequencies, n_people=1000, seed=575):
+    """Simulate the genotypes of n_people at each rsID (Hardy-Weinberg).
+
+    In:  frequencies  the table of read_allele_frequencies (dbSNP_ID, REF, ALT, ALT_FREQUENCY)
+         n_people     the number of simulated people
+         seed         the seed of the random generator (same seed -> same result)
+    Out: a DataFrame, one row per person, one column per rsID, genotype strings ("CC", "CT", "TT")
+    Steps:
+      1. for each rsID, draw the number of ALT copies of every person: binomial(2, p)
+      2. turn 0 / 1 / 2 copies into "REF REF", "REF ALT", "ALT ALT"
+    Author: Sally Alma'ani
+    """
+    rng = np.random.default_rng(seed)
+    genotypes = {}
+    for rsid, ref, alt, p in zip(frequencies["dbSNP_ID"], frequencies["REF"],
+                                 frequencies["ALT"], frequencies["ALT_FREQUENCY"]):
+        alt_copies = rng.binomial(2, p, size=n_people)
+        genotypes[rsid] = [ref * (2 - copies) + alt * copies for copies in alt_copies]
+    return pd.DataFrame(genotypes)
+
+
+def carriers_1a(simulated, frequencies, carrier_function):
+    """Is each simulated person a carrier of at least one level-1A ALT allele?
+
+    In:  simulated         the table of simulate_genotypes
+         frequencies       the table of read_allele_frequencies
+         carrier_function  the task 5 carrier_status: carrier_function(list(genotype), [alt])
+    Out: a Series of True / False, one per person
+    Steps:
+      1. for each rsID, apply carrier_function to every person's genotype
+      2. a person is a carrier if any rsID gives "yes"
+    Author: Sally Alma'ani
+    """
+    carries = pd.DataFrame({
+        rsid: simulated[rsid].map(lambda genotype, a=alt: carrier_function(list(genotype), [a]) == "yes")
+        for rsid, alt in zip(frequencies["dbSNP_ID"], frequencies["ALT"])
+    })
+    return carries.any(axis=1)
+
+
+def count_alt_alleles(simulated, frequencies):
+    """Number of level-1A ALT copies per person, summed over the rsIDs.
+
+    In:  the tables of simulate_genotypes and read_allele_frequencies
+    Out: a Series of integers, one per person (the input of plot_simulation)
+    Steps:
+      1. for each rsID, count the ALT letters in every person's genotype (0, 1 or 2)
+      2. add the counts over the rsIDs
+    Author: Sally Alma'ani
+    """
+    return sum(simulated[rsid].str.count(alt)
+               for rsid, alt in zip(frequencies["dbSNP_ID"], frequencies["ALT"]))
+
+
+def estimate_carrier_fraction(frequencies, carrier_function, n_people=1000,
+                              n_repeats=200, seed=575):
+    """The fraction of carriers: its mean and 95 % interval over repeated simulations.
+
+    In:  frequencies, carrier_function  as in carriers_1a
+         n_people   people per simulation;  n_repeats  number of simulations
+    Out: a dictionary {"mean", "low", "high", "expected"} - "expected" is the exact
+         Hardy-Weinberg value 1 - product of (1 - p)^2, to check the simulation against
+    Steps:
+      1. repeat n_repeats times: simulate n_people, take the fraction of carriers
+      2. mean and 2.5 / 97.5 percentiles of the fractions
+      3. the expected value from the formula
+    Author: Sally Alma'ani
+    """
+    fractions = [
+        carriers_1a(simulate_genotypes(frequencies, n_people, seed + i),
+                    frequencies, carrier_function).mean()
+        for i in range(n_repeats)
+    ]
+    expected = 1 - np.prod((1 - frequencies["ALT_FREQUENCY"]) ** 2)
+    return {"mean": float(np.mean(fractions)),
+            "low": float(np.percentile(fractions, 2.5)),
+            "high": float(np.percentile(fractions, 97.5)),
+            "expected": float(expected)}
+
+
+def plot_simulation(counts, path, title="Level-1A alleles per simulated person"):
+    """Histogram of the number of level-1A ALT alleles per person; saves it to path.
+
+    In:  counts  the Series of count_alt_alleles;  path  the .png file;  title  the title
+    Out: the figure (also saved to path)
+    Steps:
+      1. one bar per number of alleles (0, 1, 2, ...)
+      2. label the axes and the title, save the figure to path
+    Author: Sally Alma'ani
+    """
+    fig, ax = plt.subplots(figsize=(6, 3.6))
+    bins = np.arange(counts.max() + 2) - 0.5
+    ax.hist(counts, bins=bins, color="#2a78d6", edgecolor="white")
+    ax.set_xlabel("level-1A variant alleles per person")
+    ax.set_ylabel(f"people (of {len(counts):,})")
+    ax.set_title(title)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return fig
+
+
