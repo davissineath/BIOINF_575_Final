@@ -30,9 +30,10 @@ pre-emptive pharmacogenomic testing would matter for most patients, not as a rar
 it uses global allele frequencies and assumes the variants are independent, so the fraction
 differs by ancestry and ignores linkage between nearby variants.
 Reflection (1-2 sentences each):
-1. The hardest problem in your code, and how you solved it: ("Gene", "Drug(s)") did not match the names the task used downstream ("GENE_SYMBOL",
-"DRUG_NAME"), so person_report broke when combined with my teammates' code. I first made my
-functions accept either name, then the team settled on one naming at import.  
+1. The hardest problem in your code, and how you solved it:  The PharmGKB data were messy: one
+cell can list several rsIDs, some variants are haplotypes or long names instead of rsIDs, and the
+case of the text varies. I split those cells into one variant per row, kept only real rsIDs, and
+cleaned the text before filtering, then checked the counts by hand on a small table. 
 2. What you learned:  How to turn a biological question into a simulation, drawing genotypes from
 allele frequencies, repeating it to get an interval, and checking the result against the exact
 formula. Also how to work in a shared git repo (pull before editing, commit only my files).
