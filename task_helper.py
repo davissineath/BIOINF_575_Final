@@ -164,11 +164,13 @@ def _one_variant_per_row(table, column):
 
 def read_clinical_variants(path):
     """
-    Loading in clinical variants. Takes the path to a tsv file storing clinical data.
-
-
+    Loading in clinical variants. Takes the path to a tsv file storing clinical data with
+    columns variant, gene, type, level of evidence, phenotype
+    
     Returns filtered: dataframe of columns variant (rsid), gene, evidence (level of evidence),
     and drug. 
+    
+    Author: Lauren Jeffery
     """
     try:
         df = pd.read_csv(
@@ -191,13 +193,20 @@ def read_clinical_variants(path):
 
 def carrier_status(input_statusA, input_statusB):
     """
-    Make it so the reverse allele (GA rather than AG) is still considered a 
-    carrier. also indicate whether genotypes match. 
+    Makes it so the reverse allele (GA rather than AG) is still considered a 
+    carrier. Also indicate whether genotypes match. 
 
+    Takes a string or a list in input_statusA and input_statusB. Returns a string.
     Carrier status yields a "yes". Non-carrier status yields a "no". 
     missing genotype or -- yields "no call"
     unknown = ALLELE_PharmGKB doesn't work.
+
+    Example: carrier_status("TC",["CT"]) > yes
+             carrier_status("AA","4*") > unknown
+
     Used VSCode chat function to troubleshoot this function. Ghost suggestions enabled. 
+    Author: Lauren Jeffery
+    Edits: Davis Sineath
     """
     if type(input_statusA) is not list:
         raise ValueError("Incorrect data type. Make sure your genotypes are lists.")
@@ -221,11 +230,13 @@ def carrier_status(input_statusA, input_statusB):
 
 def read_genotypes(path):
     """
-    Takes a file with rows rsid and genotype and returns dictionary
-    {rsid: genotype}
+    Takes a genotype file with columns rsid, chromosome, position, and genotype and returns dictionary
+    {rsid: genotype}.
+    Removes header indicated by character #.
     Sources: https://stackoverflow.com/questions/28679930/how-to-drop-rows-from-pandas-data-frame-that-contains-a-particular-string-in-a-p
     https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_dict.html
     https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html
+    Author: Lauren Jeffery
     """
     try:
         genotypes_file = pd.read_csv(
@@ -260,6 +271,7 @@ def strongest_evidence(map_table, clinical):
     https://www.geeksforgeeks.org/python/python-pandas-dataframe-empty/
 
     Also used VSCode chat function to troubleshoot this function. Ghost suggestions enabled.
+    Author: Lauren Jeffery
     """
     if len(clinical.columns) != 4:
         raise ValueError("Wrong number of columns in clinical variants file. Is that the right file?")
@@ -372,7 +384,10 @@ def person_report(evidence, genotypes, parse_alleles, carrier_status):
 
 def parse_alleles(input_string):
     """
-    Split up alleles. I sure hope they're all formatted the same way. 
+    Takes a string indicating genotype and reports a list with the genotype. If the genotype is
+    listed as two, separated by a +, it will return both.
+    Example:
+    parse_alleles("AA + CC") > ["AA","CC"]
     source: https://stackoverflow.com/questions/8270092/remove-all-whitespace-in-a-string
 
     Ghost suggestions enabled in VSCode.

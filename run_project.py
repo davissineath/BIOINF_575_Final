@@ -41,20 +41,6 @@ def main(in_dir="./", out_dir="./"):
 
 ####FEATURES MAIN
 
-# def run_LJ_feature(in_dir="./", out_dir="./"):
-#     CLINVAR_COLNAMES = ["Variant","Gene","Type","Evidence","Drug","Phenotype"]
-#     clinvar_file = in_dir+vh.CLINVAR_FILE
-    
-#     pharm = th.read_pharmgkb(in_dir+vh.PHARMGKB_FILE)
-#     chip = th.read_chip(in_dir+vh.CHIP_FILE)
-#     merged=th.merge_chip_pharmgkb(chip,pharm)
-#     mapped=th.filter_associations(merged)
-#     mapped_clinical= fh.get_clinvar_effect(mapped_file=mapped,clinvar_file_path=clinvar_file)
-#     pct_decreased,pct_toxic,pct_effic = fh.make_percent_dicts(mapped_clinical)
-#     type_effect_table,proportion=fh.make_assoc_table(pct_decreased,pct_toxic,pct_effic)
-#     print(proportion)
-#     type_effect_table.to_csv(out_dir+"/Decreased_genes_assoc_toxicity.csv",sep='\t', index=False)
-
 def run_LJ_feature(in_dir="./", out_dir="./"):
     pharm = th.read_pharmgkb(vh.PHARMGKB_FILE, {'Alleles': 'ALLELE_PharmGKB'})
     chip = th.read_chip(vh.CHIP_FILE, vh.CHIP_COLNAMES, {'ALLELE': 'ALLELE_23andme'})

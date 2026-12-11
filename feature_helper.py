@@ -7,13 +7,16 @@ import re
 import csv
 
 ###LJ Feature:
-###LJ Feature:
 def get_clinvar_effect(mapped_file, clinvar_file_path):
-    """Take mapped file + clinvar file and merge into a table with columns:
+    """
+    Take mapped file with columns dbSNP_ID, Gene, Drug(s), Direction of effect, Sentence, ALLELE_PharmGKB, ALLELE_23and me
+    and a clinvar file with columns Variant, Gene, Type, Drug, Phenotype, Evidence and merge into a table with columns:
         rsID,
         Gene,
         Direction of effect,
         Type
+
+    Author: Lauren Jeffery
     """
     #re-reading clinvar file because read_clinical_variants drops the Type col, 
     #which I need.
@@ -55,6 +58,8 @@ def make_percent_dicts(mapped_clinical):
         percent_efficacy dict: for each unique gene, the proportion of times it is linked to type: efficacy.
     Sources: https://stackoverflow.com/questions/77814518/how-do-i-add-a-list-of-keys-without-valuesor-a-single-value-to-an-existing-dic
     https://stackoverflow.com/questions/50505784/convert-a-pandas-dataframe-with-repetitive-keys-to-a-dictionary
+    
+    Author: Lauren Jeffery
     """
 
     if len(mapped_clinical.columns) != 5:
@@ -106,6 +111,8 @@ def make_assoc_table(pct_decreased_effect_dict, pct_toxicity_dict, pct_efficacy_
     Sources: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.transpose.html <- manipulating DF
     https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html?highlight=sort_values <- sorting values
     https://www.geeksforgeeks.org/python/python-test-for-empty-dictionary-value-list/ <- error handling
+
+    Author: Lauren Jeffery
     """
     shared_keys = set(pct_decreased_effect_dict.keys()) & set(pct_toxicity_dict.keys())
     if len(shared_keys) == 0:
