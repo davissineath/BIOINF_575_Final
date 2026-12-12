@@ -242,7 +242,8 @@ def read_genotypes(path):
         genotypes_file = pd.read_csv(
             path, 
             sep='\t', 
-            comment="#"
+            comment="#", 
+            dtype=str
             )
     except FileNotFoundError:
         raise FileNotFoundError("File does not exist.")
