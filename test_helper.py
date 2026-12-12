@@ -4,6 +4,7 @@ import os
 import matplotlib
 import matplotlib.pyplot as plt
 import pandas as pd
+import numpy as np
 import task_helper as th
 import feature_helper as fh
 import variable_helper as vh
@@ -33,9 +34,31 @@ COLS_FOR_STRONGEST_EV = ["dbSNP_ID", "GENE_SYMBOL",
                          "DRUG_NAME", "LEVEL", 
                          "DIRECTION", "ALLELE_PharmGKB", 
                          "SENTENCE"]
+TEST_CHIP_FILE = (
+    "chr1\t69869\trs548049170\tT\n"
+    "chr1\t74792\trs13328684\tG\n")
 
-tmp_path = os.getcwd()+"/tmp/"
-tmp_dir = os.makedirs(tmp_path, exist_ok=True)
+TEST_PHARMGKB_FILE = (
+    "Variant Annotation ID\tVariant/Haplotypes\tGene\tDrug(s)\tPMID\t"
+    "Phenotype Category\tSignificance\tNotes\tSentence\tAlleles\t"
+    "Specialty Population\tMetabolizer types\tisPlural\t"
+    "Is/Is Not associated\tDirection of effect\tPD/PK terms\t"
+    "Multiple drugs And/or\tPopulation types\t"
+    "Population Phenotypes or diseases\t"
+    "Multiple phenotypes or diseases And/or\t"
+    "Comparison Allele(s) or Genotype(s)\t"
+    "Comparison Metabolizer types\n"
+
+    "1451834452\tCYP3A4*1, CYP3A4*17\tCYP3A4\tnifedipine\t15634941\t"
+    "Other, Metabolism/PK\tnot stated\tin vitro expression\t"
+    "CYP3A4 *17 is associated with decreased\t*17\t\t\tIs\t"
+    "Associated with\tdecreased\tmetabolism of\t\t\t\t\t*1\t\n"
+
+    "1453073660\trs548049170\tDPP4\tsitagliptin\t39792745\t"
+    "Efficacy\tyes\tPatients with the rs2909451\t"
+    "Genotype TT is associated with decreased\tTT\t\t\tIs\t"
+    "Associated with\tdecreased\tresponse to\t\t"
+    "in people with\tOther:Diabetes Mellitus, Type 2\t\t\t\n")
 
 def write_clinvar_file(tmp_path, lines):
     """Write a small clinical variation file and return it's path.
@@ -143,8 +166,144 @@ def test_make_assoc_table_counts_ties():
     test_assoc_table,prop = fh.make_assoc_table(test_decrease_dict,test_toxicity_dict,test_efficacy_dict)
     assert "Tied" in test_assoc_table["association"].values
 
+def test_read_chip(tmp_path):
+    """
+    Test that the chip file loads as expected using handwritten example.
+ 
+    Author: Davis Sineath
+    """
+    file_path = tmp_path / "test_data.tsv"
+    file_path.write_text(TEST_CHIP_FILE)
+
+    expected = pd.DataFrame({
+        "CHR": ["chr1", "chr1"],
+        "POS": [69869, 74792], 
+        "dbSNP_ID": ["rs548049170", "rs13328684"], 
+        "ALLELE_23andme": ["T", "G"]
+    })
+
+    result = th.read_chip(file_path, vh.CHIP_COLNAMES, {'ALLELE': 'ALLELE_23andme'})
+
+    pd.testing.assert_frame_equal(result, expected)
+
+def test_read_pharmgkb(tmp_path):
+    """
+    Test that the var_drug_ann.tsv table loads as expected with the correct
+    columns and missing values using handwritten example.
+
+    Author: Davis Sineath
+    """
+    file_path = tmp_path / "test_variants.tsv"
+
+    # Handwritten example file matches expected df
+    file_path.write_text(TEST_PHARMGKB_FILE)
+
+    expected = pd.DataFrame({
+        "Variant Annotation ID": [1451834452, 1453073660],
+        "Variant/Haplotypes": ["CYP3A4*1, CYP3A4*17", "rs548049170"],
+        "Gene": ["CYP3A4", "DPP4"],
+        "Drug(s)": ["nifedipine", "sitagliptin"],
+        "PMID": [15634941, 39792745],
+        "Phenotype Category": ["Other, Metabolism/PK", "Efficacy"],
+        "Significance": ["not stated", "yes"],
+        "Notes": [
+            "in vitro expression",
+            "Patients with the rs2909451"
+        ],
+        "Sentence": [
+            "CYP3A4 *17 is associated with decreased",
+            "Genotype TT is associated with decreased"
+        ],
+        "ALLELE_PharmGKB": ["*17", "TT"],
+        "Specialty Population": np.nan,
+        "Metabolizer types": np.nan,
+        "isPlural": ["Is", "Is"],
+        "Is/Is Not associated": ["Associated with", "Associated with"],
+        "Direction of effect": ["decreased", "decreased"],
+        "PD/PK terms": ["metabolism of", "response to"],
+        "Multiple drugs And/or": np.nan,
+                
+        "Population types": [float("nan"), "in people with"],
+        "Population Phenotypes or diseases": [
+            float("nan"), 
+            "Other:Diabetes Mellitus, Type 2"
+        ],
+        "Multiple phenotypes or diseases And/or": np.nan,
+        "Comparison Allele(s) or Genotype(s)": ["*1", float("nan")],
+        "Comparison Metabolizer types": np.nan
+    })
+
+    # Run your data loading function
+    result = th.read_pharmgkb(file_path, {'Alleles': 'ALLELE_PharmGKB'})
+
+    # Validate the output
+    pd.testing.assert_frame_equal(result, expected)
+
+def test_split_column():
+    """
+    Verify that comma-separated variants are split into
+    individual rows using handwritten example.
+
+    Author: Davis Sineath
+    """
+    df = pd.DataFrame({
+        "Variant/Haplotypes": ["rs2909451,rs2909452", "rs2909453"],
+        "Gene": ["CYP3A4", "DPP4"],
+        "Drug(s)": ["ibupropfen", "metformin"]
+    })
+
+    expected = pd.DataFrame({
+        "Variant/Haplotypes": ["rs2909451", "rs2909452", "rs2909453"],
+        "Gene": ["CYP3A4", "CYP3A4", "DPP4"],
+        "Drug(s)": ["ibupropfen", "ibupropfen", "metformin"]
+    }, index=[0, 0, 1])
+
+    result = th.split_column(df, "Variant/Haplotypes")
+
+    pd.testing.assert_frame_equal(result, expected)
+
+
+def test_merge_chip_pharmgkb(tmp_path):
+    """
+    Test that the merge correctly uses the dbSNP_ID and only
+    includes matching rows. 
+
+    Author: Davis Sineath
+    """
+    file_path = tmp_path / "test_chip.tsv"
+    file_path.write_text(TEST_CHIP_FILE)
+    chip = th.read_chip(file_path, vh.CHIP_COLNAMES, {'ALLELE': 'ALLELE_23andme'})
+
+    file_path = tmp_path / "test_variants.tsv"
+    file_path.write_text(TEST_PHARMGKB_FILE)
+    pharmgkb = th.read_pharmgkb(file_path, {'Alleles': 'ALLELE_PharmGKB'})
+    merged = th.merge_chip_pharmgkb(chip, pharmgkb, "dbSNP_ID", "Variant/Haplotypes", vh.MERGED_COLNAMES)
+
+    expected = pd.DataFrame({
+            "dbSNP_ID": ["rs548049170"],
+            "Gene": ["DPP4"],
+            "Drug(s)": ["sitagliptin"],
+            "PMID": [39792745],
+            "Phenotype Category": ["Efficacy"],
+            "Significance": ["yes"],
+            "Is/Is Not associated": ["Associated with"],
+            "Direction of effect": ["decreased"],
+            "Notes": ["Patients with the rs2909451"],
+            "Sentence": ["Genotype TT is associated with decreased"],
+            "ALLELE_PharmGKB": ["TT"],
+            "ALLELE_23andme": ["T"]
+        })
+    
+    pd.testing.assert_frame_equal(merged, expected)
 
 def test_mismatched_alleles():
+    """
+    Test if the parsing feature captures when there is a mismatch in sentece and 
+    annotated allele.
+
+    Author: Davis Sineath
+    """
+    # Create annotated example
     test_evidence = pd.DataFrame(
         {
             "dbSNP_ID": "rs4149056",
@@ -157,13 +316,20 @@ def test_mismatched_alleles():
         }, 
         index=["dbSNP_ID"]
     )	
-    mismatched_rows = compare_sentence_consensus(test_evidence, 'Sentence')
+    mismatched_rows = fh.compare_sentence_consensus(test_evidence, 'Sentence')
 
     assert len(mismatched_rows) == 1
     assert mismatched_rows["parsed allele"].iloc[0] == "G"
     assert mismatched_rows["ALLELE_PharmGKB"].iloc[0] == "TT"
 
 def test_mismatched_directions():
+    """
+    Test if the parsing feature captures when there is a mismatch in sentence
+    and annotated direction of effect.
+
+    Author: Davis Sineath
+    """
+    # Create handwritten example
     test_evidence = pd.DataFrame(
         {
             "dbSNP_ID": "rs4149056",
@@ -176,7 +342,7 @@ def test_mismatched_directions():
         },
         index=["dbSNP_ID"]
     )	
-    mismatched_rows = compare_sentence_consensus(test_evidence, 'Sentence')
+    mismatched_rows = fh.compare_sentence_consensus(test_evidence, 'Sentence')
 
     assert len(mismatched_rows) == 1
     assert mismatched_rows["parsed direction"].iloc[0] == "decreased"
@@ -184,7 +350,6 @@ def test_mismatched_directions():
 
 # ============ Tests: Sally Alma'ani (task 2, 3, 5 and the level-1A feature)
 # Author: Sally Alma'ani
-import pytest
 
 # --- toy data, worked by hand -------------------------------------------------
 TOY = pd.DataFrame({
