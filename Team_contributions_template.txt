@@ -103,6 +103,6 @@ to the first section of the sentence to ensure that the subject was named before
 2. I learned how to use the re.search function in a real application. The regular expression strings are still difficult to formulate but I think this is a great
 area to use AI. 
 3. To extend this feature, I would ask if the parser could be applied to more inputs from different sources to give the consensus table more evidence. 
-Sources and AI:  I used AI in the formulation of the regular expression strings for the parse_sentence function. I also used it to evaluate errors as I tried to 
-put together my code with the rest of the groups. Lastly, I used AI to help set up the test_helper.py file to be compatible with py_test by showing the structure 
+Sources and AI:  I used Codex in the formulation of the regular expression strings for the parse_sentence function. I also used it to evaluate errors as I tried to 
+put together my code with the rest of the groups. Lastly, I used Codex to help set up the test_helper.py file to be compatible with py_test by showing the structure 
 of the test functions and the correct call in the command line (However, I wrote the tests for my feature manually). 
