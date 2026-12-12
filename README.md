@@ -13,6 +13,7 @@ Use the test functions with ```pytest test_helper.py```.
 - variable_helper.py contains the global varibles used throughout the project
 - environment.yml contains the conda environment requirements
 - data/ contains the data given for the assignment
+- team_contributions.txt contains the answers to team and individual questions
 
 ## Function breakdown:
 1. Load  
