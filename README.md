@@ -1,4 +1,20 @@
-Function breakdown:
+# Team 7 Final Project BIOINF 575
+Authors: Sally Alma'ani, Lauren Jeffery, and Davis Sineath
+
+## Usage: 
+Run the project using ```python run_project.py``` to run main along with both functions.
+
+Use the test functions with ```pytest test_helper.py```. 
+
+## File Descriptions: 
+- task_helper.py contains the functions used to complete the assignment tasks
+- feature_helper.py contains the functions used to complete individual features
+- test_helper.py contains pytest functions used to test all functions
+- variable_helper.py contains the global varibles used throughout the project
+- environment.yml contains the conda environment requirements
+- data/ contains the data given for the assignment
+
+## Function breakdown:
 1. Load  
    read_chip(path) -> chip table, rsIDs only                                   A  
    read_pharmgkb(path) -> annotation table, columns renamed, every line kept   A    
