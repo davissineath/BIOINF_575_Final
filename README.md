@@ -44,6 +44,8 @@ Use the test functions with ```pytest test_helper.py```.
    count_alt_alleles(simulated, frequencies) -> alleles per person
    estimate_carrier_fraction(frequencies, carrier_function) -> carrier fraction + 95% interval
    plot_simulation(counts, path) -> histogram
+   
+   
    Feature: Lauren Jeffery
    How many genes are associated with both decreased efficacy and toxicity? What about efficacy?
    get_clinvar_effect(mapped_table, clinvar_path) -> mapped_clinvar file with cols [dbSNP_ID, Gene, Drug(s), Direction of
