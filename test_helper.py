@@ -5,10 +5,10 @@ import matplotlib
 import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
+import pytest
 import task_helper as th
 import feature_helper as fh
 import variable_helper as vh
-from Team7_Project1 import compare_sentence_consensus
 
 TEST_MAPPED_FILE = pd.DataFrame({"dbSNP_ID" : ["rstest_variantA", "rstest_variantB", "rstest_variantC"],
                                  "Gene" : ["test_geneA", "test_geneB","test_geneC"],
