@@ -13,7 +13,8 @@ Use the test functions with ```pytest test_helper.py```.
 - variable_helper.py contains the global varibles used throughout the project
 - environment.yml contains the conda environment requirements
 - data/ contains the data given for the assignment
-- team_contributions.txt contains the answers to team and individual questions
+- Team_contributions_template.txt contains the answers to team and individual questions
+- data/allele_frequencies.tsv contains allele frequencies for Sally's feature
 
 ## Function breakdown:
 1. Load  
@@ -34,3 +35,12 @@ Use the test functions with ```pytest test_helper.py```.
    plot_coverage(coverage, path) -> the bar plot (task 3)                      B  
 5. Main  
    main(data_dir, out_dir) -> runs everything, saves the files                 C  
+4. Features
+  4. Features
+   Sally Alma'ani - How many people carry a level-1A drug-response allele?
+   read_allele_frequencies(path) -> level-1A allele frequencies
+   simulate_genotypes(frequencies) -> simulated genotypes
+   carriers_1a(simulated, frequencies, carrier_function) -> carrier yes/no per person
+   count_alt_alleles(simulated, frequencies) -> alleles per person
+   estimate_carrier_fraction(frequencies, carrier_function) -> carrier fraction + 95% interval
+   plot_simulation(counts, path) -> histogram
