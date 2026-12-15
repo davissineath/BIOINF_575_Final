@@ -55,3 +55,10 @@ Use the test functions with ```pytest test_helper.py```.
    make_assoc_table (pct_decreased_dict, pct_toxicity_dict, pct_efficacy_dict) -> Decreased_gene_association.tsv showing
    genes + % reports of decreased effect (>50% filter) + % reports of toxicity + % reports of efficacy + whether associated
    with toxicity or efficacy or tied + printed report of % of genes associated with each category
+
+   Feature: Davis Sineath
+   Do the direction and genotype columns match what is in the sentence field?
+   parse_sentence(sentence) -> extracts genotype or allele from a sentence
+   compare_sentence_consensus(evidence, sentence_col, allele_col) -> columns of evidence table + additional columns for 
+   entries where parsed information does not match listed direction of effect.
+   
