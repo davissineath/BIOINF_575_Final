@@ -2,7 +2,7 @@
 Authors: Sally Alma'ani, Lauren Jeffery, and Davis Sineath
 
 ## Usage: 
-Run the project using ```python run_project.py``` to run main along with both functions.
+Run the project using ```python run_project.py``` to run main along with feature mains.
 
 Use the test functions with ```pytest test_helper.py```. 
 
